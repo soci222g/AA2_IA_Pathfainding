@@ -12,9 +12,33 @@ class World; // forward declaration (Agent.cpp includes World.hpp)
 // EXTEND: Agent::update below is where steering happens - for now it always
 // seeks the agent's own target; this is where your own behaviours
 // (flee/arrive/wander/path-follow) go.
+
+enum class Team
+{
+	NONE,
+	RED,
+	BLUE
+};
+
 class Agent
 {
 public:
+	std::vector<Vector2> path; // The path the agent is following
+	int pathIndex; // The current index in the path
+	Team team; // The team the agent belongs to
+    
+    //Blue team
+    bool isLeader;
+    Vector2 destination; 
+	bool reachedDestination;   
+    float w; //weight
+	float replanTimer; // Timer for replanning
+
+    //Red Team
+	std::vector<Vector2> patrolPoints; // The patrol points for the agent
+	int pointIndex; // The current index in the patrol points
+    float influenceRadius;
+
     Vector2 position;                 // world-space position
     Vector2 velocity;                 // world-space velocity (units / second)
     // WATCH OUT: tuned relative to World::tileSize (currently 64 units/tile).
