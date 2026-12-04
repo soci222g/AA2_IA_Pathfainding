@@ -11,11 +11,14 @@ Vector2 CohesionBehaviour::GetSteering(Agent* agent, const World& world)
 
 	for (const Agent& other : world.agents)
 	{
-		if ((&other != agent) &&
-			(distance(agent->position, other.position) < neighborRad))
+		if (agent->team == other.team)
 		{
-			positionSum = positionSum + other.position;
-			neighbors++;
+			if ((&other != agent) &&
+				(distance(agent->position, other.position) < neighborRad))
+			{
+				positionSum = positionSum + other.position;
+				neighbors++;
+			}
 		}
 	}
 

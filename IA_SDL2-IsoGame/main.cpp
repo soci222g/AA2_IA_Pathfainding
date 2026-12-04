@@ -173,6 +173,15 @@ int main(int argc, char *argv[])
 		agent.behavior = flocking; // assign the composite behavior to the agent
         game.world().agents.push_back(agent);
     }
+    game.world().agents[0].team = Team::BLUE;
+    game.world().agents[0].isLeader = true;
+    for (int i = 1; i < game.world().agents.size(); i++)
+    {
+        if (i % 2 == 0)
+            game.world().agents[0].team = Team::BLUE;
+        else
+            game.world().agents[0].team = Team::RED;
+    }
     game.centerCameraOn(game.world().agents[0].position);
 
     // ... and run. Move the mouse; the agents seek the tile under it,

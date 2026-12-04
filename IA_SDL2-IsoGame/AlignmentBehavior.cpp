@@ -11,11 +11,14 @@ Vector2 AlignmentBehavior::GetSteering(Agent* agent, const World& world)
 
 	for (const Agent& other : world.agents)
 	{
-		if ((&other != agent) && 
-			(distance(agent->position, other.position) < neighborRad)) // si esta dentro del radio de vecinos
+		if (agent->team == other.team)
 		{
-			velocitySum = velocitySum + other.velocity;
-			neighbors++;
+			if ((&other != agent) &&
+				(distance(agent->position, other.position) < neighborRad)) // si esta dentro del radio de vecinos
+			{
+				velocitySum = velocitySum + other.velocity;
+				neighbors++;
+			}
 		}
 	}
 
