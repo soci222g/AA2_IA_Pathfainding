@@ -6,7 +6,7 @@
 class Pathfinding
 {
 public:
-	struct PathRestult
+	struct PathResult
 	{
 		bool found;
 		std::vector<Vector2> path;
@@ -16,7 +16,7 @@ public:
 		std::vector<Vector2> exploredOrder; // Possible canvi per casella de mapa
 	};
 
-	virtual PathRestult findPath(const Vector2& start, const Vector2& goal, const World& world) = 0;
+	virtual PathResult findPath(const Vector2& start, const Vector2& goal, const World& world) = 0;
 
 protected:
 	struct Neighbour { int x; int y; float cost; };

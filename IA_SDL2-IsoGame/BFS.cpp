@@ -1,9 +1,9 @@
 #include "BFS.h"
 #include <queue>
 #include <chrono>
-Pathfinding::PathRestult BFSPathfinding::findPath(const Vector2& start, const Vector2& goal, const World& world)
+Pathfinding::PathResult BFSPathfinding::findPath(const Vector2& start, const Vector2& goal, const World& world)
 {
-	PathRestult result;
+	PathResult result;
 	auto t0 = std::chrono::steady_clock::now();
 
 	int sx, sy, gx, gy;
