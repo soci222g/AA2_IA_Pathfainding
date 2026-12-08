@@ -14,6 +14,7 @@
 #include "CohesionBehaviour.h"
 #include "AlignmentBehavior.h"
 #include "ObstacleBehavior.h"
+#include "PathfindingBenchmark.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -88,6 +89,27 @@ void nudgeOffBlockedTile(const World &world, int &tileX, int &tileY)
 // 1360x768 window instead of borderless fullscreen. This is the fallback for
 // a machine whose graphics driver or display setup misbehaves fullscreen -
 // F11 toggles the same thing while running.
+// Valor que sigue a `flag` en la linea de comandos (p. ej. --map aa3_maze), o nullptr.
+const char *argValue(int argc, char *argv[], const char *flag)
+{
+    for (int i = 1; i + 1 < argc; ++i) {
+        if (std::strcmp(argv[i], flag) == 0) {
+            return argv[i + 1];
+        }
+    }
+    return nullptr;
+}
+
+bool hasFlag(int argc, char *argv[], const char *flag)
+{
+    for (int i = 1; i < argc; ++i) {
+        if (std::strcmp(argv[i], flag) == 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
 bool wantsWindowed(int argc, char *argv[])
 {
     for (int i = 1; i < argc; ++i) {
@@ -121,10 +143,24 @@ void warnIfAssetsMissing(const std::string &mapPath)
 
 int main(int argc, char *argv[])
 {
+    // AA3 punto 1: `IsoGame.exe --benchmark` compara BFS/Dijkstra/Greedy/A* en los 3 mapas
+    // sin abrir ventana y escribe benchmark_results.md / benchmark_results.csv.
+    if (hasFlag(argc, argv, "--benchmark")) {
+        return runAllPathfindingBenchmarks("benchmark_results.md", "benchmark_results.csv") ? 0 : 1;
+    }
+
     Logger::Instance()->setLoggerDirectory("logs");
     Logger::Instance()->deleteLog("runlog.txt");
 
-    const char *kMapPath = "data/maps/demo.map";
+    // Mapa que se carga. Por defecto el de abajo; para cambiarlo sin recompilar:
+    //   IsoGame.exe --map aa3_open | aa3_maze | aa3_utrap
+    // (o cambia kDefaultMap).
+    const char *kDefaultMap = "data/maps/aa3_open.map";
+    std::string mapPathStr = kDefaultMap;
+    if (const char *mapName = argValue(argc, argv, "--map")) {
+        mapPathStr = std::string("data/maps/") + mapName + ".map";
+    }
+    const char *kMapPath = mapPathStr.c_str();
     warnIfAssetsMissing(kMapPath);
 
     initSDL((char *)"IsoEngine - AI Sandbox", !wantsWindowed(argc, argv));

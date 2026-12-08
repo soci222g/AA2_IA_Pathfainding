@@ -6,13 +6,15 @@
 class Pathfinding
 {
 public:
+	virtual ~Pathfinding() = default;
+
 	struct PathResult
 	{
-		bool found;
+		bool found = false;
 		std::vector<Vector2> path;
-		float cost;
-		int exploredNodes;
-		float time;
+		float cost = 0.0f;
+		int exploredNodes = 0;
+		float time = 0.0f;
 		std::vector<Vector2> exploredOrder; // Possible canvi per casella de mapa
 	};
 
