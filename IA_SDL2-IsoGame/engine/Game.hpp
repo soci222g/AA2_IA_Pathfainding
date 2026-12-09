@@ -6,6 +6,7 @@
 #include "World.hpp"
 #include "../Pathfinding.h"
 #include "../FlagTour.h"
+#include "../ArmyBehaviors.h"
 #include "Animation.hpp"
 #include "../core/texture_pool.hpp"
 #include "../iso/isoEngine.hpp"
@@ -50,6 +51,10 @@ public:
     // Scroll the camera so the given world-space point is centred on screen.
     // Typically called once after placing the initial agent(s).
     void centerCameraOn(const Vector2 &worldPos);
+
+    // AA3 punto 3: los dos compuestos del ejercito azul (AA1 con Arrive, AA3 con
+    // PathFollowing). Se llama una vez desde main.cpp; el ejercito empieza en AA3.
+    void setArmyBehaviors(const ArmyBehaviors &army);
 
 private:
     void init(int mapWidthTiles, int mapHeightTiles, int tileSize);
@@ -135,6 +140,16 @@ private:
     // numero de orden sobre cada bandera). Coste, tiempos y orden van al titulo y al log.
     void computeFlagTour(bool bruteForce);
 
+    // --- Seguimiento de caminos con el ejercito (AA3, punto 3) ----------------
+    // Al hacer clic, el lider azul calcula el camino con el algoritmo activo (1-4) y
+    // se copia a todo el ejercito, que lo sigue con PathFollowing sin romper el flocking.
+    // F: cambia entre el flocking del AA1 (Arrive, linea recta) y el del AA3 (PathFollowing).
+    // R: el ejercito recorre la ruta de banderas calculada con T/Y.
+    void computeArmyPath(const Vector2 &goal);
+    void toggleArmyMode();
+    void followFlagTour();
+    Agent *armyLeader();
+
     TexturePool  texturePool_;
     isoEngineT  *iso_ = nullptr;
     World        world_;
@@ -162,6 +177,10 @@ private:
     bool                    hasTour_ = false;
     std::vector<Vector2>    tourPath_;       // recorrido completo (tramos A* concatenados)
     std::vector<Vector2>    tourStops_;      // banderas en el orden de visita
+
+    ArmyBehaviors           army_;                       // compuestos AA1 / AA3 (de main.cpp)
+    bool                    armyPathFollowing_ = true;   // true = AA3 (PathFollowing)
+    std::vector<Vector2>    armyPath_;                   // camino del lider (se dibuja con F1)
 };
 
 #endif // ENGINE_GAME_HPP

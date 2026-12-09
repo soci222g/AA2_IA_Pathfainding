@@ -14,6 +14,7 @@
 #include "../Dijkstra.h"
 #include "../GreedyBest-FirstSearch.h"
 #include "../AStar.h"
+#include "../PathFollowingBehavior.h"
 #include <SDL2/SDL.h>
 #include <string>
 #include <cmath>
@@ -647,6 +648,8 @@ void Game::updateMouseTarget()
             agent.target = world_.tileCenter(tileX, tileY);
             agent.hasTarget = true;
         }
+        // AA3 punto 3: camino del ejercito (lider -> casilla clicada) para PathFollowing.
+        computeArmyPath(world_.tileCenter(tileX, tileY));
         // Pathfinding del agente seleccionado: origen = su posicion, destino = la casilla clicada.
         lastStart_ = world_.agents[selectedAgentIndex_].position;
         lastGoal_  = world_.tileCenter(tileX, tileY);
@@ -706,6 +709,110 @@ void Game::reportPathfinding()
         std::snprintf(msg, sizeof(msg), "IsoEngine - %s | sin camino (explorados: %d)",
                       algorithmNames_[algorithmIndex_].c_str(), lastResult_.exploredNodes);
     }
+    SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
+    Logger::Instance()->writeToLog(msg, "runlog.txt");
+}
+
+void Game::setArmyBehaviors(const ArmyBehaviors &army)
+{
+    army_ = army;
+    armyPathFollowing_ = true;
+    for (Agent &a : world_.agents) {
+        if (a.team == Team::BLUE && army_.aa3 != nullptr) {
+            a.behavior = army_.aa3;
+        }
+    }
+}
+
+Agent *Game::armyLeader()
+{
+    Agent *firstBlue = nullptr;
+    for (Agent &a : world_.agents) {
+        if (a.team != Team::BLUE) {
+            continue;
+        }
+        if (a.isLeader) {
+            return &a;
+        }
+        if (firstBlue == nullptr) {
+            firstBlue = &a;
+        }
+    }
+    return firstBlue;
+}
+
+void Game::computeArmyPath(const Vector2 &goal)
+{
+    Agent *leader = armyLeader();
+    if (!armyPathFollowing_ || leader == nullptr || algorithms_.empty()) {
+        return;
+    }
+    // Algoritmo activo (teclas 1-4; A* por defecto). Con BFS o Greedy el camino no es optimo,
+    // pero el ejercito lo sigue igual: sirve para ver la diferencia en movimiento.
+    Pathfinding::PathResult r = algorithms_[algorithmIndex_]->findPath(leader->position, goal, world_);
+    armyPath_ = r.path;
+    PathFollowingBehavior::assignPath(world_, Team::BLUE, armyPath_);   // vacio = linea recta (sin camino)
+
+    char msg[256];
+    if (r.found) {
+        std::snprintf(msg, sizeof(msg), "Ejercito (AA3 PathFollowing, %s): camino del lider con %d waypoints, coste %.2f",
+                      algorithmNames_[algorithmIndex_].c_str(), (int)r.path.size(), r.cost);
+    }
+    else {
+        std::snprintf(msg, sizeof(msg), "Ejercito (AA3 PathFollowing, %s): sin camino al objetivo, va en linea recta",
+                      algorithmNames_[algorithmIndex_].c_str());
+    }
+    Logger::Instance()->writeToLog(msg, "runlog.txt");
+}
+
+void Game::toggleArmyMode()
+{
+    if (army_.aa1 == nullptr || army_.aa3 == nullptr) {
+        return;
+    }
+    armyPathFollowing_ = !armyPathFollowing_;
+    for (Agent &a : world_.agents) {
+        if (a.team == Team::BLUE) {
+            a.behavior = armyPathFollowing_ ? army_.aa3 : army_.aa1;
+        }
+    }
+    if (armyPathFollowing_) {
+        // Vuelve a calcular el camino hacia el objetivo actual del ejercito (si lo hay).
+        Agent *leader = armyLeader();
+        if (leader != nullptr && leader->hasTarget) {
+            computeArmyPath(leader->target);
+        }
+    }
+    else {
+        armyPath_.clear();
+        PathFollowingBehavior::assignPath(world_, Team::BLUE, armyPath_);
+    }
+    const char *msg = armyPathFollowing_
+        ? "IsoEngine - Ejercito: AA3 (flocking + PathFollowing). F para volver al AA1"
+        : "IsoEngine - Ejercito: AA1 (flocking + Arrive, linea recta). F para PathFollowing";
+    SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
+    Logger::Instance()->writeToLog(msg, "runlog.txt");
+}
+
+void Game::followFlagTour()
+{
+    if (!hasTour_ || tourPath_.empty()) {
+        const char *msg = "IsoEngine - R: primero calcula la ruta de banderas con T o Y (mapa aa3_flags)";
+        SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
+        return;
+    }
+    if (!armyPathFollowing_) {
+        toggleArmyMode();   // recorrer la ruta necesita PathFollowing
+    }
+    armyPath_ = tourPath_;
+    for (Agent &a : world_.agents) {
+        if (a.team == Team::BLUE) {
+            a.target = tourPath_.back();
+            a.hasTarget = true;
+        }
+    }
+    PathFollowingBehavior::assignPath(world_, Team::BLUE, armyPath_);
+    const char *msg = "IsoEngine - Ejercito recorriendo la ruta de banderas (PathFollowing)";
     SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
     Logger::Instance()->writeToLog(msg, "runlog.txt");
 }
@@ -840,6 +947,12 @@ void Game::processInput()
         }
         else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_Y) {
             computeFlagTour(false);   // Y: orden aproximado (vecino mas cercano + 2-opt)
+        }
+        else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_F) {
+            toggleArmyMode();         // F: flocking del AA1 (Arrive) <-> AA3 (PathFollowing)
+        }
+        else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_R) {
+            followFlagTour();         // R: el ejercito recorre la ruta de banderas (T/Y)
         }
         else if (event.type == SDL_MOUSEWHEEL) {
             // Zoom around the screen centre, not whatever tile the mouse
@@ -993,6 +1106,28 @@ void Game::render()
                 worldToScreen(lastResult_.path[i - 1], ax, ay);
                 worldToScreen(lastResult_.path[i], bx, by);
                 DebugDraw::line(ax, ay, bx, by, pathColor);
+            }
+        }
+
+        // Camino del ejercito (AA3 punto 3): linea verde lima, y en cada agente azul
+        // una linea fina hasta el waypoint que esta siguiendo ahora.
+        if (armyPathFollowing_ && armyPath_.size() > 1) {
+            const SDL_Color armyColor = { 0x7c, 0xff, 0x4f, 0xff };
+            const SDL_Color waypointColor = { 0x7c, 0xff, 0x4f, 0x90 };
+            for (size_t i = 1; i < armyPath_.size(); ++i) {
+                int ax, ay, bx, by;
+                worldToScreen(armyPath_[i - 1], ax, ay);
+                worldToScreen(armyPath_[i], bx, by);
+                DebugDraw::line(ax, ay, bx, by, armyColor);
+            }
+            for (const Agent &a : world_.agents) {
+                if (a.team != Team::BLUE || a.pathIndex < 0 || a.pathIndex >= (int)a.path.size()) {
+                    continue;
+                }
+                int sx, sy, wx, wy;
+                worldToScreen(a.position, sx, sy);
+                worldToScreen(a.path[a.pathIndex], wx, wy);
+                DebugDraw::line(sx, sy, wx, wy, waypointColor);
             }
         }
 

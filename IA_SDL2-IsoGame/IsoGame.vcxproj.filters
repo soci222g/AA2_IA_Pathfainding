@@ -74,6 +74,9 @@
     <ClCompile Include="PathfindingBenchmark.cpp" />
     <ClCompile Include="FlagTour.cpp" />
     <ClCompile Include="TspBenchmark.cpp" />
+    <ClCompile Include="PathFollowingBehavior.cpp" />
+    <ClCompile Include="ArmyBehaviors.cpp" />
+    <ClCompile Include="UTrapDemo.cpp" />
     <ClCompile Include="BFS.cpp" />
     <ClCompile Include="GreedyBest-FirstSearch.cpp" />
     <ClCompile Include="AStar.cpp" />
@@ -139,6 +142,9 @@
     <ClInclude Include="PathfindingBenchmark.h" />
     <ClInclude Include="FlagTour.h" />
     <ClInclude Include="TspBenchmark.h" />
+    <ClInclude Include="PathFollowingBehavior.h" />
+    <ClInclude Include="ArmyBehaviors.h" />
+    <ClInclude Include="UTrapDemo.h" />
     <ClInclude Include="BFS.h" />
     <ClInclude Include="Dijkstra.h" />
     <ClInclude Include="GreedyBest-FirstSearch.h" />

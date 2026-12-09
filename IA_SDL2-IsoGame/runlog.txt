@@ -2476,3 +2476,162 @@ IsoEngine - BFS | explorados: 670 | coste: 15.49 | tiempo: 4.2178 ms | camino: 1
 IsoEngine - Dijkstra | explorados: 664 | coste: 15.49 | tiempo: 4.8935 ms | camino: 14 casillas
 IsoEngine - Greedy Best-First | explorados: 14 | coste: 15.49 | tiempo: 0.2558 ms | camino: 14 casillas
 IsoEngine - A* | explorados: 26 | coste: 15.49 | tiempo: 0.5153 ms | camino: 14 casillas
+SDL version:2.32.10
+Video driver:windows, displays:2
+Display 0 (27G2ZNE) current mode:1920x1080 @240Hz
+Window:1920x1080 (borderless fullscreen), renderer output:1920x1080
+Render backend:direct3d (accelerated)
+Texture:data/isotiles.png loaded to texture pool.
+Loading Unarmed sprites...
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_337.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_337.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_337.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_337.png loaded to texture pool.
+Texture:data/isotree.png loaded to texture pool.
+IsoEngine - TSP [fuerza bruta] | K=6 | coste 163.78 | fuerza bruta: 163.78 en 0.5108 ms | vecino+2opt: 163.78 en 0.0261 ms (ratio 1.000) | matriz A*: 24.776 ms | orden: (14,8) (30,6) (50,14) (56,36) (40,56) (18,48)
+Ejercito (AA3 PathFollowing, A*): camino del lider con 3 waypoints, coste 2.41
+IsoEngine - A* | explorados: 3 | coste: 2.41 | tiempo: 0.1726 ms | camino: 3 casillas
+IsoEngine - Ejercito: AA1 (flocking + Arrive, linea recta). F para PathFollowing
+SDL version:2.32.10
+Video driver:windows, displays:2
+Display 0 (27G2ZNE) current mode:1920x1080 @240Hz
+Window:1920x1080 (borderless fullscreen), renderer output:1920x1080
+Render backend:direct3d (accelerated)
+Texture:data/isotiles.png loaded to texture pool.
+Loading Unarmed sprites...
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_337.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_337.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_337.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_337.png loaded to texture pool.
+Texture:data/isotree.png loaded to texture pool.
+IsoEngine - Ejercito: AA1 (flocking + Arrive, linea recta). F para PathFollowing
+IsoEngine - A* | explorados: 65 | coste: 20.90 | tiempo: 0.5438 ms | camino: 19 casillas
+IsoEngine - A* | explorados: 382 | coste: 33.07 | tiempo: 1.9554 ms | camino: 32 casillas
+Ejercito (AA3 PathFollowing, A*): camino del lider con 34 waypoints, coste 36.73
+IsoEngine - Ejercito: AA3 (flocking + PathFollowing). F para volver al AA1
+IsoEngine - Ejercito: AA1 (flocking + Arrive, linea recta). F para PathFollowing
+Ejercito (AA3 PathFollowing, A*): camino del lider con 31 waypoints, coste 32.49
+IsoEngine - Ejercito: AA3 (flocking + PathFollowing). F para volver al AA1
+IsoEngine - Ejercito: AA1 (flocking + Arrive, linea recta). F para PathFollowing
+Ejercito (AA3 PathFollowing, A*): camino del lider con 35 waypoints, coste 37.31
+IsoEngine - Ejercito: AA3 (flocking + PathFollowing). F para volver al AA1
