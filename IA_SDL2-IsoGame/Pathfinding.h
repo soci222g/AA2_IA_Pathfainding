@@ -5,24 +5,30 @@
 
 class Pathfinding
 {
-	struct pathRestult
+public:
+	virtual ~Pathfinding() = default;
+
+	struct PathResult
 	{
-		bool found;
+		bool found = false;
 		std::vector<Vector2> path;
-		float cost;
-		int exploredNodes;
-		float time;
+		float cost = 0.0f;
+		int exploredNodes = 0;
+		float time = 0.0f;
 		std::vector<Vector2> exploredOrder; // Possible canvi per casella de mapa
 	};
 
-	void findPath(const Vector2& start, const Vector2& goal, World world);
+	virtual PathResult findPath(const Vector2& start, const Vector2& goal, const World& world) = 0;
 
-	void neighbours();
+protected:
+	struct Neighbour { int x; int y; float cost; };
 
-	void heuristic();
+	std::vector<Neighbour> neighbours(int x, int y, const World& world) const;
 
-	void reconstructPath();
+	virtual float heuristic(int ax, int ay, int bx, int by) const;
 
-	float extraTileCost(Vector2 pos);
+	void reconstructPath(const std::vector<int>& cameFrom, int goalIdx, const World& world, PathResult& result) const;
+
+	virtual float extraTileCost(int x, int y) const { return 0.0f; }
 };
 

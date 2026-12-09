@@ -70,6 +70,12 @@
     <ClCompile Include="CohesionBehaviour.cpp" />
     <ClCompile Include="ArriveBehaviour.cpp" />
     <ClCompile Include="ObstacleBehavior.cpp" />
+    <ClCompile Include="Pathfinding.cpp" />
+    <ClCompile Include="PathfindingBenchmark.cpp" />
+    <ClCompile Include="BFS.cpp" />
+    <ClCompile Include="GreedyBest-FirstSearch.cpp" />
+    <ClCompile Include="AStar.cpp" />
+    <ClCompile Include="Dijkstra.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="core\deltatimer.hpp">
@@ -127,6 +133,12 @@
     <ClInclude Include="CohesionBehaviour.h" />
     <ClInclude Include="ArriveBehaviour.h" />
     <ClInclude Include="ObstacleBehavior.h" />
+    <ClInclude Include="Pathfinding.h" />
+    <ClInclude Include="PathfindingBenchmark.h" />
+    <ClInclude Include="BFS.h" />
+    <ClInclude Include="Dijkstra.h" />
+    <ClInclude Include="GreedyBest-FirstSearch.h" />
+    <ClInclude Include="AStar.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="data\maps\demo.map">

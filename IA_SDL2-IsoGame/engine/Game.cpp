@@ -10,6 +10,10 @@
 #include "../core/texture.hpp"
 #include "../core/deltatimer.hpp"
 #include "../core/logger.hpp"
+#include "../BFS.h"
+#include "../Dijkstra.h"
+#include "../GreedyBest-FirstSearch.h"
+#include "../AStar.h"
 #include <SDL2/SDL.h>
 #include <string>
 #include <cmath>
@@ -225,6 +229,15 @@ void Game::init(int mapWidthTiles, int mapHeightTiles, int tileSize)
     // iso_->isoMap->tileSize is NOT the value passed into this function -
     // World must read the post-halving value back out, not the parameter.
     world_ = World(mapWidthTiles, mapHeightTiles, iso_->isoMap->tileSize);
+
+    // Los 4 algoritmos de pathfinding comparten la interfaz Pathfinding (AA3, punto 1).
+    algorithms_.clear();
+    algorithmNames_.clear();
+    algorithms_.push_back(std::make_unique<BFSPathfinding>());      algorithmNames_.push_back("BFS");
+    algorithms_.push_back(std::make_unique<DijkstraPathfinding>()); algorithmNames_.push_back("Dijkstra");
+    algorithms_.push_back(std::make_unique<GreedyPathfinding>());   algorithmNames_.push_back("Greedy Best-First");
+    algorithms_.push_back(std::make_unique<AStarPathfinding>());    algorithmNames_.push_back("A*");
+    algorithmIndex_ = 3;
 
     // Start with the mouse away from the screen edges, otherwise wherever the
     // OS cursor happened to be when the fullscreen window opened can trigger
@@ -606,7 +619,67 @@ void Game::updateMouseTarget()
             agent.target = world_.tileCenter(tileX, tileY);
             agent.hasTarget = true;
         }
+        // Pathfinding del agente seleccionado: origen = su posicion, destino = la casilla clicada.
+        lastStart_ = world_.agents[selectedAgentIndex_].position;
+        lastGoal_  = world_.tileCenter(tileX, tileY);
+        hasLastQuery_ = true;
+        runPathfinding();
     }
+}
+
+void Game::selectAlgorithm(size_t index)
+{
+    if (index >= algorithms_.size()) {
+        return;
+    }
+    algorithmIndex_ = index;
+    if (hasLastQuery_) {
+        runPathfinding();   // misma consulta con el nuevo algoritmo
+    }
+    else {
+        std::string title = "IsoEngine - Pathfinding: " + algorithmNames_[algorithmIndex_] + " (haz clic para calcular)";
+        SDL_SetWindowTitle(Renderer::Instance()->getWindow(), title.c_str());
+    }
+}
+
+void Game::runPathfinding()
+{
+    if (!hasLastQuery_ || algorithms_.empty() || algorithmIndex_ >= algorithms_.size()) {
+        return;
+    }
+    lastResult_ = algorithms_[algorithmIndex_]->findPath(lastStart_, lastGoal_, world_);
+
+    // Pinta el orden de exploracion en el mapa de influencia del agente seleccionado
+    // (F1): intensidad creciente con el orden en que se expandio cada casilla.
+    // initInfluence reinicia el mapa a 0, asi que sustituye lo que hubiera pintado antes.
+    if (selectedAgentIndex_ < world_.agents.size()) {
+        Agent &agent = world_.agents[selectedAgentIndex_];
+        agent.initInfluence(world_);
+        const size_t n = lastResult_.exploredOrder.size();
+        for (size_t i = 0; i < n; ++i) {
+            int tx, ty;
+            world_.worldToTile(lastResult_.exploredOrder[i], tx, ty);
+            agent.setInfluence(tx, ty, 0.15f + 0.85f * (float)(i + 1) / (float)n);
+        }
+    }
+    reportPathfinding();
+}
+
+void Game::reportPathfinding()
+{
+    char msg[256];
+    if (lastResult_.found) {
+        std::snprintf(msg, sizeof(msg),
+                      "IsoEngine - %s | explorados: %d | coste: %.2f | tiempo: %.4f ms | camino: %d casillas",
+                      algorithmNames_[algorithmIndex_].c_str(), lastResult_.exploredNodes, lastResult_.cost,
+                      lastResult_.time, (int)lastResult_.path.size());
+    }
+    else {
+        std::snprintf(msg, sizeof(msg), "IsoEngine - %s | sin camino (explorados: %d)",
+                      algorithmNames_[algorithmIndex_].c_str(), lastResult_.exploredNodes);
+    }
+    SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
+    Logger::Instance()->writeToLog(msg, "runlog.txt");
 }
 
 void Game::processInput()
@@ -664,6 +737,17 @@ void Game::processInput()
         }
         else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_RIGHT) {
             cycleSelectedAgent(1);
+        }
+        else if (event.type == SDL_KEYUP &&
+                 event.key.keysym.scancode >= SDL_SCANCODE_1 && event.key.keysym.scancode <= SDL_SCANCODE_4) {
+            // 1 = BFS, 2 = Dijkstra, 3 = Greedy Best-First, 4 = A*
+            selectAlgorithm((size_t)(event.key.keysym.scancode - SDL_SCANCODE_1));
+        }
+        else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_P) {
+            // P: siguiente algoritmo
+            if (!algorithms_.empty()) {
+                selectAlgorithm((algorithmIndex_ + 1) % algorithms_.size());
+            }
         }
         else if (event.type == SDL_MOUSEWHEEL) {
             // Zoom around the screen centre, not whatever tile the mouse
@@ -807,6 +891,17 @@ void Game::render()
             worldToScreen(agent.target, tx, ty);
             DebugDraw::line(sx, sy, tx, ty, lineColor);
             DebugDraw::marker(tx, ty, (int)(6 * iso_->zoomLevel), targetColor);
+        }
+
+        // Camino calculado por el algoritmo activo (tecla 1-4 / P para cambiarlo).
+        if (lastResult_.found) {
+            const SDL_Color pathColor = { 0x00, 0xe5, 0xff, 0xff };
+            for (size_t i = 1; i < lastResult_.path.size(); ++i) {
+                int ax, ay, bx, by;
+                worldToScreen(lastResult_.path[i - 1], ax, ay);
+                worldToScreen(lastResult_.path[i], bx, by);
+                DebugDraw::line(ax, ay, bx, by, pathColor);
+            }
         }
 
         const SDL_Color blockColor = { 0xff, 0x20, 0x20, 0xff };

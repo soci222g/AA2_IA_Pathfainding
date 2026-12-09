@@ -89,8 +89,12 @@
   <ItemGroup>
     <ClCompile Include="AlignmentBehavior.cpp" />
     <ClCompile Include="ArriveBehaviour.cpp" />
+    <ClCompile Include="AStar.cpp" />
+    <ClCompile Include="BFS.cpp" />
     <ClCompile Include="CohesionBehaviour.cpp" />
     <ClCompile Include="CompositeBehavior.cpp" />
+    <ClCompile Include="Dijkstra.cpp" />
+    <ClCompile Include="GreedyBest-FirstSearch.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="core\deltatimer.cpp" />
     <ClCompile Include="core\initclose.cpp" />
@@ -107,12 +111,16 @@
     <ClCompile Include="engine\MapLoader.cpp" />
     <ClCompile Include="engine\World.cpp" />
     <ClCompile Include="ObstacleBehavior.cpp" />
+    <ClCompile Include="Pathfinding.cpp" />
+    <ClCompile Include="PathfindingBenchmark.cpp" />
     <ClCompile Include="SeparationBehavior.cpp" />
     <ClCompile Include="SteeringBehavior.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AlignmentBehavior.h" />
     <ClInclude Include="ArriveBehaviour.h" />
+    <ClInclude Include="AStar.h" />
+    <ClInclude Include="BFS.h" />
     <ClInclude Include="CohesionBehaviour.h" />
     <ClInclude Include="CompositeBehavior.h" />
     <ClInclude Include="core\deltatimer.hpp" />
@@ -121,6 +129,8 @@
     <ClInclude Include="core\renderer.hpp" />
     <ClInclude Include="core\texture.hpp" />
     <ClInclude Include="core\texture_pool.hpp" />
+    <ClInclude Include="Dijkstra.h" />
+    <ClInclude Include="GreedyBest-FirstSearch.h" />
     <ClInclude Include="iso\isoEngine.hpp" />
     <ClInclude Include="iso\isoMap.hpp" />
     <ClInclude Include="engine\Agent.hpp" />
@@ -132,6 +142,8 @@
     <ClInclude Include="engine\World.hpp" />
     <ClInclude Include="engine\WorldObject.hpp" />
     <ClInclude Include="ObstacleBehavior.h" />
+    <ClInclude Include="Pathfinding.h" />
+    <ClInclude Include="PathfindingBenchmark.h" />
     <ClInclude Include="SeparationBehavior.h" />
     <ClInclude Include="SteeringBehavior.h" />
   </ItemGroup>

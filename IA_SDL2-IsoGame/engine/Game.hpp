@@ -2,7 +2,9 @@
 #define ENGINE_GAME_HPP
 #include <vector>
 #include <string>
+#include <memory>
 #include "World.hpp"
+#include "../Pathfinding.h"
 #include "Animation.hpp"
 #include "../core/texture_pool.hpp"
 #include "../iso/isoEngine.hpp"
@@ -113,6 +115,17 @@ private:
     // (next) or -1 (previous).
     void cycleSelectedAgent(int direction);
 
+    // --- Pathfinding (AA3, punto 1) -------------------------------------------
+    // Teclas 1..4 eligen el algoritmo (1 BFS, 2 Dijkstra, 3 Greedy, 4 A*) y P los
+    // rota. Al hacer clic se calcula el camino del agente seleccionado hasta la
+    // casilla clicada con el algoritmo activo; al cambiar de algoritmo se repite
+    // la ultima consulta para poder compararlos con el mismo origen/destino.
+    // El orden de exploracion se pinta en el mapa de influencia de ese agente
+    // (visible con F1): mas tenue = explorado antes, mas intenso = despues.
+    void selectAlgorithm(size_t index);
+    void runPathfinding();
+    void reportPathfinding();
+
     TexturePool  texturePool_;
     isoEngineT  *iso_ = nullptr;
     World        world_;
@@ -127,6 +140,14 @@ private:
     bool         debugMode_ = false;   // F1: steering target/line + object tile markers
     bool         showGrid_  = false;   // G: code-drawn corner-dot tile grid
     size_t       selectedAgentIndex_ = 0;   // Left/Right: which agent Click targets / F1 inspects
+
+    std::vector<std::unique_ptr<Pathfinding>> algorithms_;   // BFS, Dijkstra, Greedy, A*
+    std::vector<std::string>                  algorithmNames_;
+    size_t                  algorithmIndex_ = 3;             // activo (A* por defecto)
+    bool                    hasLastQuery_ = false;           // hay una consulta que repetir
+    Vector2                 lastStart_;
+    Vector2                 lastGoal_;
+    Pathfinding::PathResult lastResult_;                     // ultimo resultado (se dibuja con F1)
 };
 
 #endif // ENGINE_GAME_HPP
