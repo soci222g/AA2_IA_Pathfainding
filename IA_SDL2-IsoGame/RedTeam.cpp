@@ -47,9 +47,18 @@ namespace RedTeam
 			std::string word;
 			if (!(ss >> word) || word != "patrol") continue;
 			Route r;
+			// Opciones antes de las coordenadas: "radius R" y/o "speed S".
+			for (;;)
+			{
+				std::streampos pos = ss.tellg();
+				std::string opt;
+				if (ss >> opt && opt == "radius") ss >> r.radiusTiles;
+				else if (!ss.fail() && opt == "speed") ss >> r.speed;
+				else { ss.clear(); ss.seekg(pos); break; }
+			}
 			int x, y;
-			while (ss >> x >> y) r.push_back({ x, y });
-			if (!r.empty()) routes.push_back(r);
+			while (ss >> x >> y) r.points.push_back({ x, y });
+			if (!r.points.empty()) routes.push_back(r);
 		}
 		return true;
 	}
@@ -71,9 +80,9 @@ namespace RedTeam
 			Agent a;
 			a.team = Team::RED;
 			a.behavior = behavior;
-			a.maxSpeed = patrolSpeed;
-			a.influenceRadius = influenceRadiusTiles * world.tileSize;
-			for (const TilePoint& p : route)
+			a.maxSpeed = (route.speed > 0.0f ? route.speed : patrolSpeed);
+			a.influenceRadius = (route.radiusTiles > 0.0f ? route.radiusTiles : influenceRadiusTiles) * world.tileSize;
+			for (const TilePoint& p : route.points)
 			{
 				int x = std::max(0, std::min(world.widthTiles - 1, p.x));
 				int y = std::max(0, std::min(world.heightTiles - 1, p.y));

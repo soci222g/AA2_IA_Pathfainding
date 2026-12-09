@@ -27,6 +27,7 @@ int ArmyController::totalReplans() const
 void ArmyController::resetCounts()
 {
 	for (int& c : counts) c = 0;
+	kept = 0;
 	last = Reason::None;
 }
 
@@ -70,6 +71,22 @@ int ArmyController::paintEnemyInfluence(World& world, Agent& target, Team enemyT
 	return found;
 }
 
+float ArmyController::remainingCost(const World& world, const Agent& lead)
+{
+	// Mismo coste que el A* tactico: movimiento (en casillas) + w * influencia de cada casilla.
+	const float tile = (float)world.tileSize;
+	int from = std::min(progressIndex(world, lead), (int)plan.size() - 1);
+	float cost = distance(lead.position, plan[from]) / tile;
+	for (int i = from + 1; i < (int)plan.size(); ++i)
+	{
+		int tx, ty;
+		world.worldToTile(plan[i], tx, ty);
+		float inf = std::max(0.0f, lead.influenceAt(tx, ty));
+		cost += distance(plan[i - 1], plan[i]) / tile + params.w * inf;
+	}
+	return cost;
+}
+
 int ArmyController::progressIndex(const World& world, const Agent& lead)
 {
 	(void)world;
@@ -99,6 +116,23 @@ void ArmyController::replan(World& world, Reason reason)
 		algo = &tactical;
 	}
 	Pathfinding::PathResult r = algo->findPath(lead->position, goalPos, world);
+
+	// Un disparador dinamico (I/E/T) solo cambia el plan si el nuevo es claramente mejor
+	// (minImprovement) que seguir con lo que queda del actual, valorado con la influencia
+	// de AHORA. Si no, se mantiene el plan: en una rejilla de 8 vecinos hay muchos caminos
+	// de igual coste, y cambiar a uno equivalente solo desordena la formacion.
+	if (reason != Reason::Goal && !plan.empty() && r.found)
+	{
+		float keep = remainingCost(world, *lead);
+		if (r.cost > keep * (1.0f - params.minImprovement))
+		{
+			lead->replanTimer = 0.0f;
+			sinceReplan = 0.0f;
+			kept++;
+			return;
+		}
+	}
+
 	plan = r.path;
 	planMs = r.time;
 	planCost = r.cost;

@@ -16,7 +16,10 @@ class Agent;
 //
 // Las rutas se leen de un archivo junto al mapa, data/maps/<mapa>.patrols, para no
 // tocar MapLoader ni el formato .map. Formato (una linea por soldado rojo):
-//     patrol x1 y1 x2 y2 [x3 y3 ...]     # casillas, la ruta vuelve al primer punto
+//     patrol [radius R] [speed S] x1 y1 x2 y2 [x3 y3 ...]   # casillas; la ruta vuelve al primer punto
+// `radius R` (opcional): radio de influencia de ese soldado, en casillas.
+// `speed S` (opcional): velocidad de patrulla en unidades/s (los azules van a 400).
+// Sin ellos se usan los valores por defecto de spawn().
 // Lineas vacias y las que empiezan por '#' se ignoran. Un mapa sin .patrols no tiene rojos.
 class PatrolBehavior : public SteeringBehavior
 {
@@ -31,7 +34,12 @@ private:
 namespace RedTeam
 {
 	struct TilePoint { int x; int y; };
-	typedef std::vector<TilePoint> Route;
+	struct Route
+	{
+		std::vector<TilePoint> points;
+		float radiusTiles = 0.0f; // 0 = radio por defecto
+		float speed = 0.0f;       // 0 = velocidad por defecto
+	};
 
 	// Lee las rutas del archivo .patrols. Devuelve false si no existe (mapa sin rojos).
 	bool loadPatrols(const std::string& patrolsPath, std::vector<Route>& routes);

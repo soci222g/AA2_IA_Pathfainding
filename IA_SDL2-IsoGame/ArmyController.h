@@ -24,7 +24,9 @@ class Pathfinding;
 //        - Timer   : han pasado replanInterval segundos desde el ultimo plan.
 //      Danger, Blocked y Timer solo actuan con w > 0 (con w = 0 el A* ignora la
 //      influencia y el camino no cambiaria) y mientras el lider no ha llegado.
-//      Entre dos replanificaciones pasa como minimo minReplanGap (evita oscilar).
+//      Entre dos replanificaciones pasa como minimo minReplanGap (evita oscilar), y un
+//      disparador dinamico solo cambia el plan si el nuevo camino es al menos un
+//      minImprovement mas barato que seguir con el actual (con la influencia de ahora).
 //
 // Con w = 0 el ejercito usa el algoritmo base (el activo con las teclas 1-4), es decir,
 // se comporta como en el punto 3.
@@ -44,6 +46,7 @@ public:
 		float blockRadiusTiles     = 1.5f;  // enemigo "encima del camino"
 		float replanInterval       = 2.0f;  // s, disparador Timer
 		float minReplanGap         = 0.3f;  // s, tiempo minimo entre replanificaciones
+		float minImprovement       = 0.10f; // un disparador I/E/T solo cambia el plan si el nuevo es un 10 % mas barato
 		float arrivedTiles         = 1.5f;  // el lider ha llegado: se deja de replanificar
 	};
 	Params params;
@@ -65,6 +68,7 @@ public:
 	const std::vector<Vector2>& path() const { return plan; }
 	int replans(Reason r) const { return counts[(int)r]; }
 	int totalReplans() const;
+	int keptPlans() const { return kept; } // disparos I/E/T en los que el plan actual seguia siendo bueno
 	Reason lastReason() const { return last; }
 	float lastPlanMs() const { return planMs; }
 	float lastPlanCost() const { return planCost; }
@@ -81,6 +85,7 @@ public:
 private:
 	void replan(World& world, Reason reason);
 	int  progressIndex(const World& world, const Agent& lead);
+	float remainingCost(const World& world, const Agent& lead); // coste tactico de seguir con el plan actual
 
 	Team team, enemy;
 	Pathfinding* base = nullptr;
@@ -101,4 +106,5 @@ private:
 	float planMs = 0.0f;
 	float planCost = 0.0f;
 	int enemies = 0;
+	int kept = 0;
 };
