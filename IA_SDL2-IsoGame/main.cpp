@@ -15,6 +15,7 @@
 #include "AlignmentBehavior.h"
 #include "ObstacleBehavior.h"
 #include "PathfindingBenchmark.h"
+#include "TspBenchmark.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -148,12 +149,17 @@ int main(int argc, char *argv[])
     if (hasFlag(argc, argv, "--benchmark")) {
         return runAllPathfindingBenchmarks("benchmark_results.md", "benchmark_results.csv") ? 0 : 1;
     }
+    // AA3 punto 2: `IsoGame.exe --tsp-benchmark` mide fuerza bruta vs vecino mas cercano (+2-opt)
+    // segun el numero de banderas K y escribe tsp_results.md / tsp_results.csv.
+    if (hasFlag(argc, argv, "--tsp-benchmark")) {
+        return runTspBenchmark("tsp_results.md", "tsp_results.csv") ? 0 : 1;
+    }
 
     Logger::Instance()->setLoggerDirectory("logs");
     Logger::Instance()->deleteLog("runlog.txt");
 
     // Mapa que se carga. Por defecto el de abajo; para cambiarlo sin recompilar:
-    //   IsoGame.exe --map aa3_open | aa3_maze | aa3_utrap
+    //   IsoGame.exe --map aa3_open | aa3_maze | aa3_utrap | aa3_flags (banderas, teclas T/Y)
     // (o cambia kDefaultMap).
     const char *kDefaultMap = "data/maps/aa3_open.map";
     std::string mapPathStr = kDefaultMap;

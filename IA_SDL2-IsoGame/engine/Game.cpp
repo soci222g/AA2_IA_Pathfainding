@@ -42,6 +42,32 @@ const SDL_Color kGridColor  = { 0x6B, 0x7C, 0x5E, 255 };
 
 Uint8 clampByte(int v) { return (Uint8)std::max(0, std::min(255, v)); }
 
+// AA3 punto 2: numero entero dibujado con lineas (display de 7 segmentos), centrado
+// en (cx, cy) y de altura h pixeles. DebugDraw no tiene texto; esto basta para
+// numerar el orden de visita de las banderas.
+void drawNumber(int cx, int cy, int value, int h, SDL_Color color)
+{
+    // Segmentos: a (arriba), b (arriba der.), c (abajo der.), d (abajo), e (abajo izq.), f (arriba izq.), g (medio)
+    static const unsigned char kSegments[10] = { 0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F };
+    const std::string digits = std::to_string(std::max(0, value));
+    const int w = h / 2;
+    const int gap = std::max(2, h / 4);
+    int x = cx - ((int)digits.size() * (w + gap) - gap) / 2;
+    const int top = cy - h / 2, mid = cy, bottom = cy + h / 2;
+    for (char ch : digits) {
+        unsigned char s = kSegments[ch - '0'];
+        int l = x, r = x + w;
+        if (s & 0x01) DebugDraw::line(l, top, r, top, color);
+        if (s & 0x02) DebugDraw::line(r, top, r, mid, color);
+        if (s & 0x04) DebugDraw::line(r, mid, r, bottom, color);
+        if (s & 0x08) DebugDraw::line(l, bottom, r, bottom, color);
+        if (s & 0x10) DebugDraw::line(l, mid, l, bottom, color);
+        if (s & 0x20) DebugDraw::line(l, top, l, mid, color);
+        if (s & 0x40) DebugDraw::line(l, mid, r, mid, color);
+        x += w + gap;
+    }
+}
+
 // One asset's worth of flatness fixed by maths: +/-3 luminance per tile so
 // the ground isn't a single dead-flat colour, with zero extra art.
 SDL_Color jitteredGroundColor(int tx, int ty)
@@ -199,6 +225,8 @@ Game::Game(const std::string &mapPath, int tileSize)
     for (const MapObjectSpec &spec : map.objects) {
         world_.addObject(spec.type, spec.tileX, spec.tileY, spec.tileIndex);
     }
+    // AA3 punto 2: las banderas ("tile 0 x y") se pueden pisar; addObject las habia bloqueado.
+    flags_ = FlagTour::collectFlags(world_);
 }
 
 void Game::init(int mapWidthTiles, int mapHeightTiles, int tileSize)
@@ -682,6 +710,64 @@ void Game::reportPathfinding()
     Logger::Instance()->writeToLog(msg, "runlog.txt");
 }
 
+void Game::computeFlagTour(bool bruteForce)
+{
+    if (flags_.empty()) {
+        const char *msg = "IsoEngine - TSP: este mapa no tiene banderas (prueba con --map aa3_flags)";
+        SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
+        Logger::Instance()->writeToLog(msg, "runlog.txt");
+        return;
+    }
+    if (world_.agents.empty() || selectedAgentIndex_ >= world_.agents.size() || algorithms_.size() < 4) {
+        return;
+    }
+
+    // Origen: el agente seleccionado. Destino final: la ultima casilla clicada (o volver al origen).
+    FlagTour::Tile start, goal;
+    world_.worldToTile(world_.agents[selectedAgentIndex_].position, start.x, start.y);
+    if (hasLastQuery_) {
+        world_.worldToTile(lastGoal_, goal.x, goal.y);
+    }
+    else {
+        goal = start;
+    }
+
+    // Matriz de distancias con A* (indice 3 de algorithms_), comun a los dos metodos.
+    FlagTour::DistanceMatrix m = FlagTour::buildDistanceMatrix(start, flags_, goal, world_, *algorithms_[3]);
+    if (!m.allReachable) {
+        const char *msg = "IsoEngine - TSP: alguna bandera o el destino no son alcanzables desde el agente";
+        SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
+        Logger::Instance()->writeToLog(msg, "runlog.txt");
+        hasTour_ = false;
+        return;
+    }
+
+    // Fuerza bruta con limite de 2 s para no congelar el juego si un mapa tuviera muchas banderas.
+    FlagTour::TourResult optimal   = FlagTour::solveBruteForce(m, 2000.0);
+    FlagTour::TourResult heuristic = FlagTour::improveTwoOpt(m, FlagTour::solveNearestNeighbour(m));
+    const FlagTour::TourResult &shown = bruteForce ? optimal : heuristic;
+
+    tourPath_ = FlagTour::buildTourPath(m, shown.order);
+    tourStops_.clear();
+    std::string orderStr;
+    for (size_t i = 1; i + 1 < shown.order.size(); ++i) {
+        const FlagTour::Tile &f = m.points[shown.order[i]];
+        tourStops_.push_back(world_.tileCenter(f.x, f.y));
+        orderStr += (i > 1 ? " " : "") + std::string("(") + std::to_string(f.x) + "," + std::to_string(f.y) + ")";
+    }
+    hasTour_ = true;
+
+    char msg[512];
+    std::snprintf(msg, sizeof(msg),
+                  "IsoEngine - TSP %s | K=%d | coste %.2f | fuerza bruta: %.2f en %.4f ms%s | vecino+2opt: %.2f en %.4f ms "
+                  "(ratio %.3f) | matriz A*: %.3f ms | orden: %s",
+                  bruteForce ? "[fuerza bruta]" : "[vecino+2opt]", (int)flags_.size(), shown.cost,
+                  optimal.cost, optimal.timeMs, optimal.completed ? "" : " (cortada por tiempo)",
+                  heuristic.cost, heuristic.timeMs, heuristic.cost / optimal.cost, m.timeMs, orderStr.c_str());
+    SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
+    Logger::Instance()->writeToLog(msg, "runlog.txt");
+}
+
 void Game::processInput()
 {
     // EXTEND: new keybinding? Add an `else if` below matching the pattern
@@ -748,6 +834,12 @@ void Game::processInput()
             if (!algorithms_.empty()) {
                 selectAlgorithm((algorithmIndex_ + 1) % algorithms_.size());
             }
+        }
+        else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_T) {
+            computeFlagTour(true);    // T: orden optimo de banderas (fuerza bruta)
+        }
+        else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_Y) {
+            computeFlagTour(false);   // Y: orden aproximado (vecino mas cercano + 2-opt)
         }
         else if (event.type == SDL_MOUSEWHEEL) {
             // Zoom around the screen centre, not whatever tile the mouse
@@ -901,6 +993,32 @@ void Game::render()
                 worldToScreen(lastResult_.path[i - 1], ax, ay);
                 worldToScreen(lastResult_.path[i], bx, by);
                 DebugDraw::line(ax, ay, bx, by, pathColor);
+            }
+        }
+
+        // Recorrido por las banderas (tecla T/Y): linea magenta y numero de orden en cada bandera.
+        if (hasTour_) {
+            const SDL_Color tourColor = { 0xff, 0x40, 0xff, 0xff };
+            const SDL_Color numberColor = { 0xff, 0xff, 0xff, 0xff };
+            for (size_t i = 1; i < tourPath_.size(); ++i) {
+                int ax, ay, bx, by;
+                worldToScreen(tourPath_[i - 1], ax, ay);
+                worldToScreen(tourPath_[i], bx, by);
+                DebugDraw::line(ax, ay, bx, by, tourColor);
+            }
+            const SDL_Color shadowColor = { 0x00, 0x00, 0x00, 0xff };
+            const int digitH = std::max(16, (int)(30 * iso_->zoomLevel));
+            for (size_t i = 0; i < tourStops_.size(); ++i) {
+                int sx, sy;
+                worldToScreen(tourStops_[i], sx, sy);
+                DebugDraw::marker(sx, sy, std::max(6, (int)(10 * iso_->zoomLevel)), tourColor);
+                // Numero de orden de visita encima de la bandera (sombra negra para que se lea).
+                const int ny = sy - digitH - 6;
+                for (int o = 1; o <= 2; ++o) {
+                    drawNumber(sx + o, ny + o, (int)i + 1, digitH, shadowColor);
+                }
+                drawNumber(sx, ny, (int)i + 1, digitH, numberColor);
+                drawNumber(sx + 1, ny, (int)i + 1, digitH, numberColor);   // trazo de 2 px
             }
         }
 
