@@ -113,6 +113,8 @@
     <ClCompile Include="ObstacleBehavior.cpp" />
     <ClCompile Include="Pathfinding.cpp" />
     <ClCompile Include="PathfindingBenchmark.cpp" />
+    <ClCompile Include="FlagTour.cpp" />
+    <ClCompile Include="TspBenchmark.cpp" />
     <ClCompile Include="SeparationBehavior.cpp" />
     <ClCompile Include="SteeringBehavior.cpp" />
   </ItemGroup>
@@ -144,6 +146,8 @@
     <ClInclude Include="ObstacleBehavior.h" />
     <ClInclude Include="Pathfinding.h" />
     <ClInclude Include="PathfindingBenchmark.h" />
+    <ClInclude Include="FlagTour.h" />
+    <ClInclude Include="TspBenchmark.h" />
     <ClInclude Include="SeparationBehavior.h" />
     <ClInclude Include="SteeringBehavior.h" />
   </ItemGroup>

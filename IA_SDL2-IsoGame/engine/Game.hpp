@@ -5,6 +5,7 @@
 #include <memory>
 #include "World.hpp"
 #include "../Pathfinding.h"
+#include "../FlagTour.h"
 #include "Animation.hpp"
 #include "../core/texture_pool.hpp"
 #include "../iso/isoEngine.hpp"
@@ -126,6 +127,14 @@ private:
     void runPathfinding();
     void reportPathfinding();
 
+    // --- Multiples objetivos / TSP (AA3, punto 2) -----------------------------
+    // T: orden optimo (fuerza bruta). Y: orden aproximado (vecino mas cercano + 2-opt).
+    // Recorrido: agente seleccionado -> todas las banderas -> ultima casilla clicada
+    // (si no se ha clicado ninguna, vuelve al punto de partida). Se calculan los dos
+    // metodos para poder comparar; se dibuja el elegido con F1 (lineas magenta y
+    // numero de orden sobre cada bandera). Coste, tiempos y orden van al titulo y al log.
+    void computeFlagTour(bool bruteForce);
+
     TexturePool  texturePool_;
     isoEngineT  *iso_ = nullptr;
     World        world_;
@@ -148,6 +157,11 @@ private:
     Vector2                 lastStart_;
     Vector2                 lastGoal_;
     Pathfinding::PathResult lastResult_;                     // ultimo resultado (se dibuja con F1)
+
+    std::vector<FlagTour::Tile> flags_;      // banderas del mapa (casillas ya desbloqueadas)
+    bool                    hasTour_ = false;
+    std::vector<Vector2>    tourPath_;       // recorrido completo (tramos A* concatenados)
+    std::vector<Vector2>    tourStops_;      // banderas en el orden de visita
 };
 
 #endif // ENGINE_GAME_HPP
