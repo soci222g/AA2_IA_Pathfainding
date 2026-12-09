@@ -14,7 +14,7 @@ class Pathfinding;
 //
 // Cada agente sigue SU copia del camino (Agent::path) con su propio Agent::pathIndex:
 //   - pathIndex < 0 -> el agente aun no se ha incorporado al camino: busca el waypoint
-//     mas avanzado que ve (linea de vision) dentro de rejoinRange. Si no ve ninguno
+//     mas cercano que ve (linea de vision) dentro de rejoinRange. Si no ve ninguno
 //     (p. ej. empezo dentro de la U, al otro lado de un muro), calcula su propio camino
 //     con `fallback` (A*) hasta el final del camino del ejercito.
 //   - Avanza al siguiente waypoint cuando esta cerca del actual, o cuando ya ve el

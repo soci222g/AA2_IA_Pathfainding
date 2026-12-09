@@ -65,15 +65,19 @@ void PathFollowingBehavior::rejoin(Agent* agent, const World& world)
 		hi = std::min(last, agent->pathIndex + 6);
 	}
 
-	// El waypoint mas avanzado de la ventana que el agente ve y tiene cerca.
+	// El waypoint de la ventana mas cercano al agente que este ve (y a menos de rejoinRange).
+	// Desde ahi avanza con el lookahead normal: asi sigue el camino en vez de cortar en
+	// diagonal hacia un waypoint lejano (lo que, con enemigos, podria meterlo en su influencia).
 	int best = -1;
-	for (int i = hi; i >= lo; --i)
+	float bestD = rejoinRange;
+	for (int i = lo; i <= hi; ++i)
 	{
-		if (distance(agent->position, agent->path[i]) > rejoinRange) continue;
+		float d = distance(agent->position, agent->path[i]);
+		if (d > bestD) continue;
 		if (clearPath(world, agent->position, agent->path[i], agent->radius))
 		{
 			best = i;
-			break;
+			bestD = d;
 		}
 	}
 	if (best >= 0)
