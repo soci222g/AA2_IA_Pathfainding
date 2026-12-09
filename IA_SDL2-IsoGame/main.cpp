@@ -16,6 +16,9 @@
 #include "ObstacleBehavior.h"
 #include "PathfindingBenchmark.h"
 #include "TspBenchmark.h"
+#include "UTrapDemo.h"
+#include "ArmyBehaviors.h"
+#include "AStar.h"
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
@@ -154,6 +157,11 @@ int main(int argc, char *argv[])
     if (hasFlag(argc, argv, "--tsp-benchmark")) {
         return runTspBenchmark("tsp_results.md", "tsp_results.csv") ? 0 : 1;
     }
+    // AA3 punto 3: `IsoGame.exe --utrap-demo` simula el ejercito en aa3_utrap.map con el
+    // flocking del AA1 (Arrive) y con PathFollowing, y escribe utrap_results.md / .csv.
+    if (hasFlag(argc, argv, "--utrap-demo")) {
+        return runUTrapDemo("utrap_results.md", "utrap_results.csv") ? 0 : 1;
+    }
 
     Logger::Instance()->setLoggerDirectory("logs");
     Logger::Instance()->deleteLog("runlog.txt");
@@ -161,7 +169,7 @@ int main(int argc, char *argv[])
     // Mapa que se carga. Por defecto el de abajo; para cambiarlo sin recompilar:
     //   IsoGame.exe --map aa3_open | aa3_maze | aa3_utrap | aa3_flags (banderas, teclas T/Y)
     // (o cambia kDefaultMap).
-    const char *kDefaultMap = "data/maps/aa3_open.map";
+    const char* kDefaultMap = "data/maps/aa3_utrap.map";
     std::string mapPathStr = kDefaultMap;
     if (const char *mapName = argValue(argc, argv, "--map")) {
         mapPathStr = std::string("data/maps/") + mapName + ".map";
@@ -180,13 +188,12 @@ int main(int argc, char *argv[])
     // 2. L'evitació d'obstacles és la prioritat absoluta (es posa primer a la llista)
 
     // 3. Creem el sub-grup de flocking (Barreja per Pesos)
-    CompositeBehavior* flocking = new CompositeBehavior(CompositeBehavior::Mode::WeightedBlending);
-
-    flocking->Add(new ObstacleBehavior(), 5.0f);
-    flocking->Add(new SeparationBehaviour(), 2.0f);
-    flocking->Add(new AlignmentBehavior(), 1.0f);
-    flocking->Add(new CohesionBehaviour(), 1.0f);
-    flocking->Add(new ArriveBehaviour(), 1.5f);
+    // AA3 punto 3: dos compuestos con el mismo flocking (Obstacle 5, Separation 2,
+    // Alignment 1, Cohesion 1). army.aa1 termina en Arrive (como en el AA1) y army.aa3
+    // en PathFollowing (sigue el camino de A*). La tecla F cambia entre ellos en ejecucion.
+    // Ver ArmyBehaviors.cpp.
+    ArmyBehaviors army = createArmyBehaviors(new AStarPathfinding());
+    CompositeBehavior* flocking = army.aa3;
 
     // mainBehavior->Add(flocking, 1.0f);
     
@@ -215,15 +222,14 @@ int main(int argc, char *argv[])
 		agent.behavior = flocking; // assign the composite behavior to the agent
         game.world().agents.push_back(agent);
     }
-    game.world().agents[0].team = Team::BLUE;
-    game.world().agents[0].isLeader = true;
-    for (int i = 1; i < game.world().agents.size(); i++)
-    {
-        if (i % 2 == 0)
-            game.world().agents[0].team = Team::BLUE;
-        else
-            game.world().agents[0].team = Team::RED;
+    // Los 20 agentes forman el ejercito azul; el primero es el lider (calcula el camino).
+    // (Antes el bucle escribia siempre en agents[0].team y el resto quedaba sin equipo.)
+    // El equipo rojo, que patrulla, se anadira en el punto 4.
+    for (Agent &a : game.world().agents) {
+        a.team = Team::BLUE;
     }
+    game.world().agents[0].isLeader = true;
+    game.setArmyBehaviors(army);
     game.centerCameraOn(game.world().agents[0].position);
 
     // ... and run. Move the mouse; the agents seek the tile under it,

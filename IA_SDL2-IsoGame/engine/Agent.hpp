@@ -24,20 +24,20 @@ class Agent
 {
 public:
 	std::vector<Vector2> path; // The path the agent is following
-	int pathIndex; // The current index in the path
-	Team team; // The team the agent belongs to
+	int pathIndex = -1; // The current index in the path (-1 = aun no incorporado, ver PathFollowingBehavior)
+	Team team = Team::NONE; // The team the agent belongs to
     
     //Blue team
-    bool isLeader;
+    bool isLeader = false;
     Vector2 destination; 
-	bool reachedDestination;   
-    float w; //weight
-	float replanTimer; // Timer for replanning
+	bool reachedDestination = false;   
+    float w = 0.0f; //weight
+	float replanTimer = 0.0f; // Timer for replanning
 
     //Red Team
 	std::vector<Vector2> patrolPoints; // The patrol points for the agent
-	int pointIndex; // The current index in the patrol points
-    float influenceRadius;
+	int pointIndex = 0; // The current index in the patrol points
+    float influenceRadius = 0.0f;
 
     Vector2 position;                 // world-space position
     Vector2 velocity;                 // world-space velocity (units / second)
