@@ -77,6 +77,10 @@
     <ClCompile Include="PathFollowingBehavior.cpp" />
     <ClCompile Include="ArmyBehaviors.cpp" />
     <ClCompile Include="UTrapDemo.cpp" />
+    <ClCompile Include="TacticalAStar.cpp" />
+    <ClCompile Include="RedTeam.cpp" />
+    <ClCompile Include="ArmyController.cpp" />
+    <ClCompile Include="TacticalDemo.cpp" />
     <ClCompile Include="BFS.cpp" />
     <ClCompile Include="GreedyBest-FirstSearch.cpp" />
     <ClCompile Include="AStar.cpp" />
@@ -145,6 +149,10 @@
     <ClInclude Include="PathFollowingBehavior.h" />
     <ClInclude Include="ArmyBehaviors.h" />
     <ClInclude Include="UTrapDemo.h" />
+    <ClInclude Include="TacticalAStar.h" />
+    <ClInclude Include="RedTeam.h" />
+    <ClInclude Include="ArmyController.h" />
+    <ClInclude Include="TacticalDemo.h" />
     <ClInclude Include="BFS.h" />
     <ClInclude Include="Dijkstra.h" />
     <ClInclude Include="GreedyBest-FirstSearch.h" />

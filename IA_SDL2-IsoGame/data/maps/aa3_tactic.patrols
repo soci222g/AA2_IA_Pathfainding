@@ -1,0 +1,12 @@
+# Rutes de patrulla de l'equip vermell per a aa3_tactic.map (AA3, tasca 4).
+# Format: patrol x1 y1 x2 y2 [x3 y3 ...]   (caselles; la ruta torna al primer punt)
+# Un soldat vermell per linia.
+
+# sentinella curta just a la ruta directa entre l'exercit i l'objectiu (58,32)
+patrol 45 28 45 36
+# segona sentinella, mes a prop de l'objectiu, desfasada
+patrol 52 36 52 28
+# patrulla llarga al nord: vigila el pas de dalt
+patrol 30 8 56 8
+# patrulla llarga al sud: vigila el pas de baix
+patrol 56 56 30 56

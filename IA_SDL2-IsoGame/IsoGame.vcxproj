@@ -118,6 +118,10 @@
     <ClCompile Include="PathFollowingBehavior.cpp" />
     <ClCompile Include="ArmyBehaviors.cpp" />
     <ClCompile Include="UTrapDemo.cpp" />
+    <ClCompile Include="TacticalAStar.cpp" />
+    <ClCompile Include="RedTeam.cpp" />
+    <ClCompile Include="ArmyController.cpp" />
+    <ClCompile Include="TacticalDemo.cpp" />
     <ClCompile Include="SeparationBehavior.cpp" />
     <ClCompile Include="SteeringBehavior.cpp" />
   </ItemGroup>
@@ -154,6 +158,10 @@
     <ClInclude Include="PathFollowingBehavior.h" />
     <ClInclude Include="ArmyBehaviors.h" />
     <ClInclude Include="UTrapDemo.h" />
+    <ClInclude Include="TacticalAStar.h" />
+    <ClInclude Include="RedTeam.h" />
+    <ClInclude Include="ArmyController.h" />
+    <ClInclude Include="TacticalDemo.h" />
     <ClInclude Include="SeparationBehavior.h" />
     <ClInclude Include="SteeringBehavior.h" />
   </ItemGroup>

@@ -7,6 +7,7 @@
 #include "../Pathfinding.h"
 #include "../FlagTour.h"
 #include "../ArmyBehaviors.h"
+#include "../ArmyController.h"
 #include "Animation.hpp"
 #include "../core/texture_pool.hpp"
 #include "../iso/isoEngine.hpp"
@@ -150,6 +151,15 @@ private:
     void followFlagTour();
     Agent *armyLeader();
 
+    // --- Pathfinding tactico y dinamico (AA3, punto 4) -----------------------
+    // armyCtl_ pinta cada frame la influencia de los rojos en el mapa del lider y
+    // replanifica con el A* tactico (coste = 1 + w * influencia) cuando el plan deja de
+    // ser valido. N / M: bajar / subir w. E: activar / desactivar la replanificacion
+    // dinamica. El titulo muestra w, los enemigos y las replanificaciones por motivo.
+    void changeTacticalWeight(int direction);
+    void toggleReplanning();
+    void reportTactical(const char *event);
+
     TexturePool  texturePool_;
     isoEngineT  *iso_ = nullptr;
     World        world_;
@@ -180,7 +190,7 @@ private:
 
     ArmyBehaviors           army_;                       // compuestos AA1 / AA3 (de main.cpp)
     bool                    armyPathFollowing_ = true;   // true = AA3 (PathFollowing)
-    std::vector<Vector2>    armyPath_;                   // camino del lider (se dibuja con F1)
+    ArmyController          armyCtl_;                    // plan del ejercito (camino, influencia, replanificacion)
 };
 
 #endif // ENGINE_GAME_HPP

@@ -40,27 +40,6 @@ void nearestWalkable(const World& world, int& x, int& y)
 				}
 }
 
-// Mismo ejercito que main.cpp: rejilla 5x4 separada 4 casillas alrededor del centro.
-void spawnArmy(World& world, CompositeBehavior* behavior)
-{
-	const int offsets[20][2] = { { -8, -8 },{ -4, -8 },{ 0, -8 },{ 4, -8 },{ 8, -8 },
-		{ -8, -4 },{ -4, -4 },{ 0, -4 },{ 4, -4 },{ 8, -4 },
-		{ -8,  0 },{ -4,  0 },{ 0,  0 },{ 4,  0 },{ 8,  0 },
-		{ -8,  4 },{ -4,  4 },{ 0,  4 },{ 4,  4 },{ 8,  4 } };
-	world.agents.clear();
-	for (const auto& o : offsets)
-	{
-		int x = world.widthTiles / 2 + o[0], y = world.heightTiles / 2 + o[1];
-		nearestWalkable(world, x, y);
-		Agent a;
-		a.position = world.tileCenter(x, y);
-		a.behavior = behavior;
-		a.team = Team::BLUE;
-		world.agents.push_back(a);
-	}
-	world.agents[0].isLeader = true;
-}
-
 struct RunResult
 {
 	int    arrived = 0;              // agentes que llegaron a menos de kArriveTiles
@@ -80,7 +59,8 @@ RunResult simulate(World& world, const ArmyBehaviors& army, bool pathFollowing, 
                    const std::string& label, std::ostream& csv)
 {
 	RunResult res;
-	spawnArmy(world, pathFollowing ? army.aa3 : army.aa1);
+	world.agents.clear();
+	spawnBlueArmy(world, pathFollowing ? army.aa3 : army.aa1); // mismo ejercito que main.cpp
 	const Vector2 goal = world.tileCenter(gx, gy);
 	const float tile = (float)world.tileSize;
 
