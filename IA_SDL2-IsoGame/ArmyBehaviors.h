@@ -23,3 +23,10 @@ struct ArmyBehaviors
 // `fallback`: algoritmo con el que un agente que no ve el camino del ejercito
 // calcula el suyo propio para incorporarse (A*).
 ArmyBehaviors createArmyBehaviors(Pathfinding* fallback);
+
+class World;
+
+// El ejercito de main.cpp para las demos sin ventana: 20 agentes azules en una rejilla
+// 5x4 separada 4 casillas alrededor del centro del mapa (movidos a la casilla libre mas
+// cercana si caen en un obstaculo), todos con `behavior`; el primero es el lider.
+void spawnBlueArmy(World& world, CompositeBehavior* behavior);

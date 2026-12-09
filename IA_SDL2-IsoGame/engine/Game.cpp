@@ -645,6 +645,9 @@ void Game::updateMouseTarget()
     world_.worldToTile(worldPos, tileX, tileY);
     if (world_.inBounds(tileX, tileY)) {
         for (Agent &agent : world_.agents) {
+            if (agent.team == Team::RED) {
+                continue;   // punto 4: los rojos siguen su patrulla, el clic es para el ejercito azul
+            }
             agent.target = world_.tileCenter(tileX, tileY);
             agent.hasTarget = true;
         }
@@ -743,26 +746,28 @@ Agent *Game::armyLeader()
 
 void Game::computeArmyPath(const Vector2 &goal)
 {
-    Agent *leader = armyLeader();
-    if (!armyPathFollowing_ || leader == nullptr || algorithms_.empty()) {
+    if (!armyPathFollowing_ || armyLeader() == nullptr || algorithms_.empty()) {
         return;
     }
-    // Algoritmo activo (teclas 1-4; A* por defecto). Con BFS o Greedy el camino no es optimo,
-    // pero el ejercito lo sigue igual: sirve para ver la diferencia en movimiento.
-    Pathfinding::PathResult r = algorithms_[algorithmIndex_]->findPath(leader->position, goal, world_);
-    armyPath_ = r.path;
-    PathFollowingBehavior::assignPath(world_, Team::BLUE, armyPath_);   // vacio = linea recta (sin camino)
+    // El plan lo hace ArmyController (punto 4): con w = 0 usa el algoritmo activo (teclas 1-4,
+    // como en el punto 3); con w > 0, el A* tactico sobre el mapa de influencia del lider.
+    armyCtl_.setBasePathfinding(algorithms_[algorithmIndex_].get());
+    armyCtl_.setGoal(world_, goal);
+    armyCtl_.takeReplanEvent();   // este plan ya se informa aqui
 
     char msg[256];
-    if (r.found) {
-        std::snprintf(msg, sizeof(msg), "Ejercito (AA3 PathFollowing, %s): camino del lider con %d waypoints, coste %.2f",
-                      algorithmNames_[algorithmIndex_].c_str(), (int)r.path.size(), r.cost);
+    const char *algo = (armyCtl_.params.w > 0.0f) ? "A* tactico" : algorithmNames_[algorithmIndex_].c_str();
+    if (!armyCtl_.path().empty()) {
+        std::snprintf(msg, sizeof(msg), "Ejercito (AA3 PathFollowing, %s, w=%.0f): camino del lider con %d waypoints, coste %.2f",
+                      algo, armyCtl_.params.w, (int)armyCtl_.path().size(), armyCtl_.lastPlanCost());
     }
     else {
-        std::snprintf(msg, sizeof(msg), "Ejercito (AA3 PathFollowing, %s): sin camino al objetivo, va en linea recta",
-                      algorithmNames_[algorithmIndex_].c_str());
+        std::snprintf(msg, sizeof(msg), "Ejercito (AA3 PathFollowing, %s): sin camino al objetivo, va en linea recta", algo);
     }
     Logger::Instance()->writeToLog(msg, "runlog.txt");
+    if (armyCtl_.enemyCount() > 0) {
+        reportTactical("objetivo nuevo");
+    }
 }
 
 void Game::toggleArmyMode()
@@ -771,6 +776,7 @@ void Game::toggleArmyMode()
         return;
     }
     armyPathFollowing_ = !armyPathFollowing_;
+    armyCtl_.setEnabled(armyPathFollowing_);
     for (Agent &a : world_.agents) {
         if (a.team == Team::BLUE) {
             a.behavior = armyPathFollowing_ ? army_.aa3 : army_.aa1;
@@ -784,8 +790,7 @@ void Game::toggleArmyMode()
         }
     }
     else {
-        armyPath_.clear();
-        PathFollowingBehavior::assignPath(world_, Team::BLUE, armyPath_);
+        armyCtl_.stop(world_);
     }
     const char *msg = armyPathFollowing_
         ? "IsoEngine - Ejercito: AA3 (flocking + PathFollowing). F para volver al AA1"
@@ -804,15 +809,52 @@ void Game::followFlagTour()
     if (!armyPathFollowing_) {
         toggleArmyMode();   // recorrer la ruta necesita PathFollowing
     }
-    armyPath_ = tourPath_;
     for (Agent &a : world_.agents) {
         if (a.team == Team::BLUE) {
             a.target = tourPath_.back();
             a.hasTarget = true;
         }
     }
-    PathFollowingBehavior::assignPath(world_, Team::BLUE, armyPath_);
+    armyCtl_.followFixedPath(world_, tourPath_);   // ruta fija: no se replanifica (se saltaria banderas)
     const char *msg = "IsoEngine - Ejercito recorriendo la ruta de banderas (PathFollowing)";
+    SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
+    Logger::Instance()->writeToLog(msg, "runlog.txt");
+}
+
+void Game::changeTacticalWeight(int direction)
+{
+    static const float kWeights[] = { 0.0f, 1.0f, 2.0f, 5.0f, 10.0f, 20.0f, 50.0f };
+    const int n = (int)(sizeof(kWeights) / sizeof(kWeights[0]));
+    int i = 0;
+    while (i < n - 1 && kWeights[i] < armyCtl_.params.w - 1e-3f) {
+        ++i;
+    }
+    i = std::max(0, std::min(n - 1, i + direction));
+    armyCtl_.params.w = kWeights[i];
+    // Replanifica ya con el nuevo w hacia el objetivo actual, para ver el cambio.
+    if (armyPathFollowing_ && armyCtl_.hasGoal()) {
+        computeArmyPath(armyCtl_.goal());
+    }
+    char msg[64];
+    std::snprintf(msg, sizeof(msg), "w = %.0f", armyCtl_.params.w);
+    reportTactical(msg);
+}
+
+void Game::toggleReplanning()
+{
+    armyCtl_.params.replanEnabled = !armyCtl_.params.replanEnabled;
+    reportTactical(armyCtl_.params.replanEnabled ? "replanificacion activada" : "replanificacion desactivada");
+}
+
+void Game::reportTactical(const char *event)
+{
+    typedef ArmyController::Reason R;
+    char msg[512];
+    std::snprintf(msg, sizeof(msg),
+                  "IsoEngine - Tactico | w=%.0f | replanificacion %s | enemigos %d | replans %d (O%d I%d E%d T%d) | %s | plan %.3f ms",
+                  armyCtl_.params.w, armyCtl_.params.replanEnabled ? "ON" : "OFF", armyCtl_.enemyCount(),
+                  armyCtl_.totalReplans(), armyCtl_.replans(R::Goal), armyCtl_.replans(R::Danger),
+                  armyCtl_.replans(R::Blocked), armyCtl_.replans(R::Timer), event, armyCtl_.lastPlanMs());
     SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
     Logger::Instance()->writeToLog(msg, "runlog.txt");
 }
@@ -954,6 +996,15 @@ void Game::processInput()
         else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_R) {
             followFlagTour();         // R: el ejercito recorre la ruta de banderas (T/Y)
         }
+        else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_N) {
+            changeTacticalWeight(-1); // N: bajar w (0, 1, 2, 5, 10, 20, 50)
+        }
+        else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_M) {
+            changeTacticalWeight(+1); // M: subir w
+        }
+        else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_E) {
+            toggleReplanning();       // E: replanificacion dinamica ON/OFF
+        }
         else if (event.type == SDL_MOUSEWHEEL) {
             // Zoom around the screen centre, not whatever tile the mouse
             // happens to be over (that could be anywhere, including past the
@@ -1009,6 +1060,11 @@ void Game::update(float dt)
 
     // Advance the AI, then sync each agent's animation to its motion.
     world_.update(dt);
+    // AA3 punto 4: influencia de los enemigos en el mapa del lider + disparadores de replanificacion.
+    armyCtl_.update(world_, dt);
+    if (armyCtl_.takeReplanEvent()) {
+        reportTactical(ArmyController::reasonName(armyCtl_.lastReason()));
+    }
     updateAnimations(dt);
 }
 
@@ -1111,13 +1167,14 @@ void Game::render()
 
         // Camino del ejercito (AA3 punto 3): linea verde lima, y en cada agente azul
         // una linea fina hasta el waypoint que esta siguiendo ahora.
-        if (armyPathFollowing_ && armyPath_.size() > 1) {
+        const std::vector<Vector2> &armyPath = armyCtl_.path();
+        if (armyPathFollowing_ && armyPath.size() > 1) {
             const SDL_Color armyColor = { 0x7c, 0xff, 0x4f, 0xff };
             const SDL_Color waypointColor = { 0x7c, 0xff, 0x4f, 0x90 };
-            for (size_t i = 1; i < armyPath_.size(); ++i) {
+            for (size_t i = 1; i < armyPath.size(); ++i) {
                 int ax, ay, bx, by;
-                worldToScreen(armyPath_[i - 1], ax, ay);
-                worldToScreen(armyPath_[i], bx, by);
+                worldToScreen(armyPath[i - 1], ax, ay);
+                worldToScreen(armyPath[i], bx, by);
                 DebugDraw::line(ax, ay, bx, by, armyColor);
             }
             for (const Agent &a : world_.agents) {
@@ -1128,6 +1185,27 @@ void Game::render()
                 worldToScreen(a.position, sx, sy);
                 worldToScreen(a.path[a.pathIndex], wx, wy);
                 DebugDraw::line(sx, sy, wx, wy, waypointColor);
+            }
+        }
+
+        // Equipo rojo (AA3 punto 4): su ruta de patrulla en rojo oscuro y un rombo rojo en cada
+        // soldado. Su influencia se ve en el mapa del lider azul (seleccionado por defecto).
+        {
+            const SDL_Color routeColor = { 0xc0, 0x20, 0x20, 0xb0 };
+            const SDL_Color redColor = { 0xff, 0x30, 0x30, 0xff };
+            for (const Agent &a : world_.agents) {
+                if (a.team != Team::RED) {
+                    continue;
+                }
+                for (size_t i = 0; i < a.patrolPoints.size() && a.patrolPoints.size() > 1; ++i) {
+                    int ax, ay, bx, by;
+                    worldToScreen(a.patrolPoints[i], ax, ay);
+                    worldToScreen(a.patrolPoints[(i + 1) % a.patrolPoints.size()], bx, by);
+                    DebugDraw::line(ax, ay, bx, by, routeColor);
+                }
+                int sx, sy;
+                worldToScreen(a.position, sx, sy);
+                DebugDraw::marker(sx, sy, std::max(6, (int)(12 * iso_->zoomLevel)), redColor);
             }
         }
 

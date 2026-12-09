@@ -5,6 +5,9 @@
 #include "CohesionBehaviour.h"
 #include "ArriveBehaviour.h"
 #include "PathFollowingBehavior.h"
+#include "engine/World.hpp"
+#include <algorithm>
+#include <cstdlib>
 
 ArmyBehaviors createArmyBehaviors(Pathfinding* fallback)
 {
@@ -34,4 +37,35 @@ ArmyBehaviors createArmyBehaviors(Pathfinding* fallback)
 	b.aa3->Add(b.pathFollowing, 1.5f);
 
 	return b;
+}
+
+void spawnBlueArmy(World& world, CompositeBehavior* behavior)
+{
+	const int offsets[20][2] = { { -8, -8 },{ -4, -8 },{ 0, -8 },{ 4, -8 },{ 8, -8 },
+		{ -8, -4 },{ -4, -4 },{ 0, -4 },{ 4, -4 },{ 8, -4 },
+		{ -8,  0 },{ -4,  0 },{ 0,  0 },{ 4,  0 },{ 8,  0 },
+		{ -8,  4 },{ -4,  4 },{ 0,  4 },{ 4,  4 },{ 8,  4 } };
+	bool first = true;
+	for (const auto& o : offsets)
+	{
+		int x = world.widthTiles / 2 + o[0], y = world.heightTiles / 2 + o[1];
+		if (!world.isWalkable(x, y))
+		{
+			bool found = false;
+			for (int r = 1; r < std::max(world.widthTiles, world.heightTiles) && !found; ++r)
+				for (int dy = -r; dy <= r && !found; ++dy)
+					for (int dx = -r; dx <= r && !found; ++dx)
+						if (std::max(std::abs(dx), std::abs(dy)) == r && world.isWalkable(x + dx, y + dy))
+						{
+							x += dx; y += dy; found = true;
+						}
+		}
+		Agent a;
+		a.position = world.tileCenter(x, y);
+		a.behavior = behavior;
+		a.team = Team::BLUE;
+		a.isLeader = first;
+		first = false;
+		world.agents.push_back(a);
+	}
 }

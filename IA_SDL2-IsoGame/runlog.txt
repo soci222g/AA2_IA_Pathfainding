@@ -2635,3 +2635,338 @@ IsoEngine - Ejercito: AA3 (flocking + PathFollowing). F para volver al AA1
 IsoEngine - Ejercito: AA1 (flocking + Arrive, linea recta). F para PathFollowing
 Ejercito (AA3 PathFollowing, A*): camino del lider con 35 waypoints, coste 37.31
 IsoEngine - Ejercito: AA3 (flocking + PathFollowing). F para volver al AA1
+SDL version:2.32.10
+Video driver:windows, displays:2
+Display 0 (27G2ZNE) current mode:1920x1080 @240Hz
+Window:1920x1080 (borderless fullscreen), renderer output:1920x1080
+Render backend:direct3d (accelerated)
+Texture:data/isotiles.png loaded to texture pool.
+Loading Unarmed sprites...
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Body_337.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/Idle_Unarmed/Idle_Unarmed_Shadow_337.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_000.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_022.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_045.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_067.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_090.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_112.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_135.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_157.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_180.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_202.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_225.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_247.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_270.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_292.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_315.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Body_337.png loaded to texture pool.
+Texture:data/x180p_Spritesheets/WalkForward_Unarmed/WalkForward_Unarmed_Shadow_337.png loaded to texture pool.
+Texture:data/isotree.png loaded to texture pool.
+Equipo rojo: 4 soldados patrullando
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 25 waypoints, coste 25.52
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 1 (O1 I0 E0 T0) | objetivo nuevo | plan 0.521 ms
+IsoEngine - A* | explorados: 69 | coste: 24.83 | tiempo: 0.4871 ms | camino: 25 casillas
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 2 (O1 I0 E0 T1) | temporizador | plan 1.038 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 3 (O1 I0 E0 T2) | temporizador | plan 0.317 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 4 (O1 I0 E0 T3) | temporizador | plan 0.370 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 5 (O1 I0 E0 T4) | temporizador | plan 0.141 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 6 (O1 I1 E0 T4) | tramo con demasiada influencia | plan 0.210 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 4 waypoints, coste 3.41
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 7 (O2 I1 E0 T4) | objetivo nuevo | plan 0.120 ms
+IsoEngine - A* | explorados: 4 | coste: 3.41 | tiempo: 0.1332 ms | camino: 4 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 9 waypoints, coste 14.40
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 8 (O3 I1 E0 T4) | objetivo nuevo | plan 0.497 ms
+IsoEngine - A* | explorados: 16 | coste: 8.41 | tiempo: 0.2426 ms | camino: 9 casillas
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 9 (O3 I2 E0 T4) | tramo con demasiada influencia | plan 0.256 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 10 (O3 I3 E0 T4) | tramo con demasiada influencia | plan 0.204 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 8 waypoints, coste 11.11
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 11 (O4 I3 E0 T4) | objetivo nuevo | plan 0.212 ms
+IsoEngine - A* | explorados: 8 | coste: 7.83 | tiempo: 0.1965 ms | camino: 8 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 6 waypoints, coste 7.39
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 12 (O5 I3 E0 T4) | objetivo nuevo | plan 0.158 ms
+IsoEngine - A* | explorados: 6 | coste: 6.66 | tiempo: 0.2726 ms | camino: 6 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 6 waypoints, coste 7.90
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 13 (O6 I3 E0 T4) | objetivo nuevo | plan 0.139 ms
+IsoEngine - A* | explorados: 6 | coste: 7.07 | tiempo: 0.1662 ms | camino: 6 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 7 waypoints, coste 9.32
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 14 (O7 I3 E0 T4) | objetivo nuevo | plan 0.149 ms
+IsoEngine - A* | explorados: 7 | coste: 8.49 | tiempo: 0.1856 ms | camino: 7 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 7 waypoints, coste 9.31
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 15 (O8 I3 E0 T4) | objetivo nuevo | plan 0.157 ms
+IsoEngine - A* | explorados: 7 | coste: 8.49 | tiempo: 0.3484 ms | camino: 7 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 7 waypoints, coste 6.83
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 16 (O9 I3 E0 T4) | objetivo nuevo | plan 0.196 ms
+IsoEngine - A* | explorados: 7 | coste: 6.83 | tiempo: 0.3121 ms | camino: 7 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 7 waypoints, coste 6.83
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 17 (O10 I3 E0 T4) | objetivo nuevo | plan 0.177 ms
+IsoEngine - A* | explorados: 7 | coste: 6.83 | tiempo: 0.1657 ms | camino: 7 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 8 waypoints, coste 8.24
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 18 (O11 I3 E0 T4) | objetivo nuevo | plan 0.169 ms
+IsoEngine - A* | explorados: 8 | coste: 8.24 | tiempo: 0.1812 ms | camino: 8 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 8 waypoints, coste 8.24
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 19 (O12 I3 E0 T4) | objetivo nuevo | plan 0.177 ms
+IsoEngine - A* | explorados: 8 | coste: 8.24 | tiempo: 0.1614 ms | camino: 8 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 8 waypoints, coste 8.24
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 20 (O13 I3 E0 T4) | objetivo nuevo | plan 0.168 ms
+IsoEngine - A* | explorados: 8 | coste: 8.24 | tiempo: 0.2023 ms | camino: 8 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 8 waypoints, coste 8.24
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 21 (O14 I3 E0 T4) | objetivo nuevo | plan 0.154 ms
+IsoEngine - A* | explorados: 8 | coste: 8.24 | tiempo: 0.3062 ms | camino: 8 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 9 waypoints, coste 9.15
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 22 (O15 I3 E0 T4) | objetivo nuevo | plan 0.194 ms
+IsoEngine - A* | explorados: 9 | coste: 8.83 | tiempo: 0.3381 ms | camino: 9 casillas
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 23 (O15 I4 E0 T4) | tramo con demasiada influencia | plan 0.174 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 24 (O15 I4 E0 T5) | temporizador | plan 0.115 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 23 waypoints, coste 27.88
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 25 (O16 I4 E0 T5) | objetivo nuevo | plan 1.503 ms
+IsoEngine - A* | explorados: 38 | coste: 19.41 | tiempo: 0.3373 ms | camino: 20 casillas
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 26 (O16 I4 E0 T6) | temporizador | plan 0.281 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 27 (O16 I5 E0 T6) | tramo con demasiada influencia | plan 0.250 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 28 (O16 I5 E0 T7) | temporizador | plan 0.218 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 29 (O16 I6 E0 T7) | tramo con demasiada influencia | plan 0.344 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 5 waypoints, coste 4.83
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 30 (O17 I6 E0 T7) | objetivo nuevo | plan 0.133 ms
+IsoEngine - A* | explorados: 9 | coste: 4.83 | tiempo: 0.1946 ms | camino: 5 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 5 waypoints, coste 4.41
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 31 (O18 I6 E0 T7) | objetivo nuevo | plan 0.147 ms
+IsoEngine - A* | explorados: 8 | coste: 4.41 | tiempo: 0.2387 ms | camino: 5 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 21 waypoints, coste 20.41
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 32 (O19 I6 E0 T7) | objetivo nuevo | plan 0.218 ms
+IsoEngine - A* | explorados: 21 | coste: 20.41 | tiempo: 0.3581 ms | camino: 21 casillas
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 33 (O19 I7 E0 T7) | tramo con demasiada influencia | plan 0.289 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 34 (O19 I7 E0 T8) | temporizador | plan 0.194 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 35 (O19 I7 E0 T9) | temporizador | plan 0.200 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 36 (O19 I7 E0 T10) | temporizador | plan 0.262 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 37 (O19 I7 E0 T11) | temporizador | plan 0.108 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 21 waypoints, coste 20.83
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 38 (O20 I7 E0 T11) | objetivo nuevo | plan 0.506 ms
+IsoEngine - A* | explorados: 57 | coste: 20.83 | tiempo: 0.5105 ms | camino: 21 casillas
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 39 (O20 I7 E0 T12) | temporizador | plan 0.321 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 40 (O20 I7 E0 T13) | temporizador | plan 0.192 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 41 (O20 I7 E0 T14) | temporizador | plan 0.155 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 42 (O20 I7 E0 T15) | temporizador | plan 0.151 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 2 waypoints, coste 1.00
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 43 (O21 I7 E0 T15) | objetivo nuevo | plan 0.126 ms
+IsoEngine - A* | explorados: 2 | coste: 1.00 | tiempo: 0.2139 ms | camino: 2 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 1 waypoints, coste 0.00
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 44 (O22 I7 E0 T15) | objetivo nuevo | plan 0.114 ms
+IsoEngine - A* | explorados: 1 | coste: 0.00 | tiempo: 0.1963 ms | camino: 1 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=2): camino del lider con 2 waypoints, coste 1.00
+IsoEngine - Tactico | w=2 | replanificacion ON | enemigos 4 | replans 45 (O23 I7 E0 T15) | objetivo nuevo | plan 0.104 ms
+IsoEngine - Tactico | w=2 | replanificacion ON | enemigos 4 | replans 45 (O23 I7 E0 T15) | w = 2 | plan 0.104 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=1): camino del lider con 2 waypoints, coste 1.00
+IsoEngine - Tactico | w=1 | replanificacion ON | enemigos 4 | replans 46 (O24 I7 E0 T15) | objetivo nuevo | plan 0.109 ms
+IsoEngine - Tactico | w=1 | replanificacion ON | enemigos 4 | replans 46 (O24 I7 E0 T15) | w = 1 | plan 0.109 ms
+Ejercito (AA3 PathFollowing, A*, w=0): camino del lider con 2 waypoints, coste 1.00
+IsoEngine - Tactico | w=0 | replanificacion ON | enemigos 4 | replans 47 (O25 I7 E0 T15) | objetivo nuevo | plan 0.131 ms
+IsoEngine - Tactico | w=0 | replanificacion ON | enemigos 4 | replans 47 (O25 I7 E0 T15) | w = 0 | plan 0.131 ms
+Ejercito (AA3 PathFollowing, A*, w=0): camino del lider con 2 waypoints, coste 1.00
+IsoEngine - Tactico | w=0 | replanificacion ON | enemigos 4 | replans 48 (O26 I7 E0 T15) | objetivo nuevo | plan 0.136 ms
+IsoEngine - A* | explorados: 2 | coste: 1.00 | tiempo: 0.1454 ms | camino: 2 casillas
+Ejercito (AA3 PathFollowing, A*, w=0): camino del lider con 19 waypoints, coste 18.00
+IsoEngine - Tactico | w=0 | replanificacion ON | enemigos 4 | replans 49 (O27 I7 E0 T15) | objetivo nuevo | plan 0.208 ms
+IsoEngine - A* | explorados: 19 | coste: 18.00 | tiempo: 0.4083 ms | camino: 19 casillas
+Ejercito (AA3 PathFollowing, A*, w=0): camino del lider con 17 waypoints, coste 17.24
+IsoEngine - Tactico | w=0 | replanificacion ON | enemigos 4 | replans 50 (O28 I7 E0 T15) | objetivo nuevo | plan 0.224 ms
+IsoEngine - A* | explorados: 19 | coste: 17.24 | tiempo: 0.2709 ms | camino: 17 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=1): camino del lider con 2 waypoints, coste 1.00
+IsoEngine - Tactico | w=1 | replanificacion ON | enemigos 4 | replans 51 (O29 I7 E0 T15) | objetivo nuevo | plan 0.119 ms
+IsoEngine - Tactico | w=1 | replanificacion ON | enemigos 4 | replans 51 (O29 I7 E0 T15) | w = 1 | plan 0.119 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=1): camino del lider con 17 waypoints, coste 16.83
+IsoEngine - Tactico | w=1 | replanificacion ON | enemigos 4 | replans 52 (O30 I7 E0 T15) | objetivo nuevo | plan 0.200 ms
+IsoEngine - A* | explorados: 17 | coste: 16.83 | tiempo: 0.2183 ms | camino: 17 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=2): camino del lider con 13 waypoints, coste 12.41
+IsoEngine - Tactico | w=2 | replanificacion ON | enemigos 4 | replans 53 (O31 I7 E0 T15) | objetivo nuevo | plan 0.235 ms
+IsoEngine - Tactico | w=2 | replanificacion ON | enemigos 4 | replans 53 (O31 I7 E0 T15) | w = 2 | plan 0.235 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=5): camino del lider con 13 waypoints, coste 12.65
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 54 (O32 I7 E0 T15) | objetivo nuevo | plan 0.211 ms
+IsoEngine - Tactico | w=5 | replanificacion ON | enemigos 4 | replans 54 (O32 I7 E0 T15) | w = 5 | plan 0.211 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=10): camino del lider con 13 waypoints, coste 12.83
+IsoEngine - Tactico | w=10 | replanificacion ON | enemigos 4 | replans 55 (O33 I7 E0 T15) | objetivo nuevo | plan 0.177 ms
+IsoEngine - Tactico | w=10 | replanificacion ON | enemigos 4 | replans 55 (O33 I7 E0 T15) | w = 10 | plan 0.177 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=20): camino del lider con 12 waypoints, coste 11.83
+IsoEngine - Tactico | w=20 | replanificacion ON | enemigos 4 | replans 56 (O34 I7 E0 T15) | objetivo nuevo | plan 0.170 ms
+IsoEngine - Tactico | w=20 | replanificacion ON | enemigos 4 | replans 56 (O34 I7 E0 T15) | w = 20 | plan 0.170 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 11 waypoints, coste 10.83
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 57 (O35 I7 E0 T15) | objetivo nuevo | plan 0.164 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 57 (O35 I7 E0 T15) | w = 50 | plan 0.164 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 11 waypoints, coste 10.83
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 58 (O36 I7 E0 T15) | objetivo nuevo | plan 0.206 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 58 (O36 I7 E0 T15) | w = 50 | plan 0.206 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 10 waypoints, coste 9.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 59 (O37 I7 E0 T15) | objetivo nuevo | plan 0.162 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 59 (O37 I7 E0 T15) | w = 50 | plan 0.162 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 10 waypoints, coste 9.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 60 (O38 I7 E0 T15) | objetivo nuevo | plan 0.165 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 60 (O38 I7 E0 T15) | w = 50 | plan 0.165 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 10 waypoints, coste 9.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 61 (O39 I7 E0 T15) | objetivo nuevo | plan 0.170 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 61 (O39 I7 E0 T15) | w = 50 | plan 0.170 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 9 waypoints, coste 8.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 62 (O40 I7 E0 T15) | objetivo nuevo | plan 0.148 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 62 (O40 I7 E0 T15) | w = 50 | plan 0.148 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 9 waypoints, coste 8.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 63 (O41 I7 E0 T15) | objetivo nuevo | plan 0.160 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 63 (O41 I7 E0 T15) | w = 50 | plan 0.160 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 9 waypoints, coste 8.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 64 (O42 I7 E0 T15) | objetivo nuevo | plan 0.185 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 64 (O42 I7 E0 T15) | w = 50 | plan 0.185 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 8 waypoints, coste 7.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 65 (O43 I7 E0 T15) | objetivo nuevo | plan 0.162 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 65 (O43 I7 E0 T15) | w = 50 | plan 0.162 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 8 waypoints, coste 7.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 66 (O44 I7 E0 T15) | objetivo nuevo | plan 0.153 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 66 (O44 I7 E0 T15) | w = 50 | plan 0.153 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 8 waypoints, coste 7.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 67 (O45 I7 E0 T15) | objetivo nuevo | plan 0.158 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 67 (O45 I7 E0 T15) | w = 50 | plan 0.158 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 7 waypoints, coste 6.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 68 (O46 I7 E0 T15) | objetivo nuevo | plan 0.164 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 68 (O46 I7 E0 T15) | w = 50 | plan 0.164 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 7 waypoints, coste 6.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 69 (O47 I7 E0 T15) | objetivo nuevo | plan 0.282 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 69 (O47 I7 E0 T15) | w = 50 | plan 0.282 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 70 (O47 I7 E0 T16) | temporizador | plan 0.121 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 10 waypoints, coste 10.66
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 71 (O48 I7 E0 T16) | objetivo nuevo | plan 0.259 ms
+IsoEngine - A* | explorados: 20 | coste: 10.66 | tiempo: 0.2987 ms | camino: 10 casillas
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 72 (O48 I8 E0 T16) | tramo con demasiada influencia | plan 3.147 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 13 waypoints, coste 37.83
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 73 (O49 I8 E0 T16) | objetivo nuevo | plan 4.153 ms
+IsoEngine - A* | explorados: 20 | coste: 10.24 | tiempo: 0.4106 ms | camino: 10 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 16 waypoints, coste 17.07
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 74 (O50 I8 E0 T16) | objetivo nuevo | plan 0.286 ms
+IsoEngine - A* | explorados: 22 | coste: 15.66 | tiempo: 0.2442 ms | camino: 15 casillas
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 75 (O50 I8 E0 T17) | temporizador | plan 0.251 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 76 (O50 I8 E0 T18) | temporizador | plan 0.150 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 17 waypoints, coste 17.66
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 77 (O51 I8 E0 T18) | objetivo nuevo | plan 0.289 ms
+IsoEngine - A* | explorados: 17 | coste: 16.00 | tiempo: 0.4334 ms | camino: 17 casillas
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 78 (O51 I9 E0 T18) | tramo con demasiada influencia | plan 0.181 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 79 (O51 I9 E0 T19) | temporizador | plan 0.162 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 9 waypoints, coste 8.41
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 80 (O52 I9 E0 T19) | objetivo nuevo | plan 0.154 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 80 (O52 I9 E0 T19) | w = 50 | plan 0.154 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 8 waypoints, coste 7.41
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 81 (O53 I9 E0 T19) | objetivo nuevo | plan 0.164 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 81 (O53 I9 E0 T19) | w = 50 | plan 0.164 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 7 waypoints, coste 7.24
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 82 (O54 I9 E0 T19) | objetivo nuevo | plan 0.159 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 82 (O54 I9 E0 T19) | w = 50 | plan 0.159 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 83 (O54 I9 E0 T20) | temporizador | plan 0.123 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 15 waypoints, coste 15.24
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 84 (O55 I9 E0 T20) | objetivo nuevo | plan 0.227 ms
+IsoEngine - A* | explorados: 24 | coste: 15.24 | tiempo: 0.2854 ms | camino: 15 casillas
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 85 (O55 I10 E0 T20) | tramo con demasiada influencia | plan 4.013 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 86 (O55 I10 E0 T21) | temporizador | plan 1.890 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 87 (O55 I10 E0 T22) | temporizador | plan 0.156 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 88 (O55 I10 E0 T23) | temporizador | plan 0.100 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 7 waypoints, coste 16.16
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 89 (O56 I10 E0 T23) | objetivo nuevo | plan 0.153 ms
+IsoEngine - A* | explorados: 5 | coste: 3.83 | tiempo: 0.2130 ms | camino: 4 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 3 waypoints, coste 42.25
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 90 (O57 I10 E0 T23) | objetivo nuevo | plan 2.734 ms
+IsoEngine - A* | explorados: 3 | coste: 2.00 | tiempo: 0.1217 ms | camino: 3 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 6 waypoints, coste 14.95
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 91 (O58 I10 E0 T23) | objetivo nuevo | plan 0.414 ms
+IsoEngine - A* | explorados: 6 | coste: 3.41 | tiempo: 0.1851 ms | camino: 4 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 5 waypoints, coste 5.24
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 92 (O59 I10 E0 T23) | objetivo nuevo | plan 0.165 ms
+IsoEngine - A* | explorados: 8 | coste: 4.41 | tiempo: 0.1858 ms | camino: 5 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 4 waypoints, coste 3.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 93 (O60 I10 E0 T23) | objetivo nuevo | plan 0.114 ms
+IsoEngine - A* | explorados: 4 | coste: 3.00 | tiempo: 0.1555 ms | camino: 4 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 3 waypoints, coste 2.00
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 94 (O61 I10 E0 T23) | objetivo nuevo | plan 0.113 ms
+IsoEngine - A* | explorados: 3 | coste: 2.00 | tiempo: 0.1461 ms | camino: 3 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 4 waypoints, coste 3.83
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 95 (O62 I10 E0 T23) | objetivo nuevo | plan 0.124 ms
+IsoEngine - A* | explorados: 5 | coste: 3.83 | tiempo: 0.3155 ms | camino: 4 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 2 waypoints, coste 1.41
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 96 (O63 I10 E0 T23) | objetivo nuevo | plan 0.108 ms
+IsoEngine - A* | explorados: 2 | coste: 1.41 | tiempo: 0.1661 ms | camino: 2 casillas
+IsoEngine - Tactico | w=50 | replanificacion OFF | enemigos 4 | replans 96 (O63 I10 E0 T23) | replanificacion desactivada | plan 0.108 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 96 (O63 I10 E0 T23) | replanificacion activada | plan 0.108 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 15 waypoints, coste 16.07
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 97 (O64 I10 E0 T23) | objetivo nuevo | plan 0.276 ms
+IsoEngine - A* | explorados: 15 | coste: 14.41 | tiempo: 0.2491 ms | camino: 15 casillas
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 98 (O64 I10 E0 T24) | temporizador | plan 0.876 ms
+IsoEngine - Tactico | w=50 | replanificacion OFF | enemigos 4 | replans 98 (O64 I10 E0 T24) | replanificacion desactivada | plan 0.876 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 98 (O64 I10 E0 T24) | replanificacion activada | plan 0.876 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 99 (O64 I11 E0 T24) | tramo con demasiada influencia | plan 7.791 ms
+IsoEngine - Tactico | w=50 | replanificacion OFF | enemigos 4 | replans 99 (O64 I11 E0 T24) | replanificacion desactivada | plan 7.791 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 99 (O64 I11 E0 T24) | replanificacion activada | plan 7.791 ms
+IsoEngine - Tactico | w=50 | replanificacion OFF | enemigos 4 | replans 99 (O64 I11 E0 T24) | replanificacion desactivada | plan 7.791 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 99 (O64 I11 E0 T24) | replanificacion activada | plan 7.791 ms
+IsoEngine - Tactico | w=50 | replanificacion OFF | enemigos 4 | replans 99 (O64 I11 E0 T24) | replanificacion desactivada | plan 7.791 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 7 waypoints, coste 6.41
+IsoEngine - Tactico | w=50 | replanificacion OFF | enemigos 4 | replans 100 (O65 I11 E0 T24) | objetivo nuevo | plan 0.142 ms
+IsoEngine - A* | explorados: 7 | coste: 6.41 | tiempo: 0.1964 ms | camino: 7 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 5 waypoints, coste 4.41
+IsoEngine - Tactico | w=50 | replanificacion OFF | enemigos 4 | replans 101 (O66 I11 E0 T24) | objetivo nuevo | plan 0.150 ms
+IsoEngine - A* | explorados: 5 | coste: 4.41 | tiempo: 0.1781 ms | camino: 5 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 5 waypoints, coste 4.41
+IsoEngine - Tactico | w=50 | replanificacion OFF | enemigos 4 | replans 102 (O67 I11 E0 T24) | objetivo nuevo | plan 0.269 ms
+IsoEngine - A* | explorados: 5 | coste: 4.41 | tiempo: 0.1950 ms | camino: 5 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 7 waypoints, coste 6.41
+IsoEngine - Tactico | w=50 | replanificacion OFF | enemigos 4 | replans 103 (O68 I11 E0 T24) | objetivo nuevo | plan 0.181 ms
+IsoEngine - A* | explorados: 7 | coste: 6.41 | tiempo: 0.1494 ms | camino: 7 casillas
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 103 (O68 I11 E0 T24) | replanificacion activada | plan 0.181 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 14 waypoints, coste 42.12
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 104 (O69 I11 E0 T24) | objetivo nuevo | plan 4.418 ms
+IsoEngine - A* | explorados: 23 | coste: 13.83 | tiempo: 0.2747 ms | camino: 14 casillas
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 105 (O69 I11 E0 T25) | temporizador | plan 0.890 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 106 (O69 I11 E0 T26) | temporizador | plan 0.385 ms
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 9 waypoints, coste 21.11
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 107 (O70 I11 E0 T26) | objetivo nuevo | plan 0.918 ms
+IsoEngine - A* | explorados: 13 | coste: 7.24 | tiempo: 0.2391 ms | camino: 7 casillas
+Ejercito (AA3 PathFollowing, A* tactico, w=50): camino del lider con 11 waypoints, coste 12.47
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 108 (O71 I11 E0 T26) | objetivo nuevo | plan 0.199 ms
+IsoEngine - A* | explorados: 20 | coste: 10.66 | tiempo: 0.2343 ms | camino: 10 casillas
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 109 (O71 I12 E0 T26) | tramo con demasiada influencia | plan 0.293 ms
+IsoEngine - Tactico | w=50 | replanificacion ON | enemigos 4 | replans 110 (O71 I12 E0 T27) | temporizador | plan 0.128 ms

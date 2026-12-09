@@ -1,0 +1,31 @@
+# AA3 - tasca 4: pathfinding tactic i dinamic.
+# Camp obert. L'exercit blau surt del centre (32,32); l'objectiu natural es a la
+# dreta (p. ex. la casella 58,32). L'equip vermell patrulla entre els dos
+# (rutes a aa3_tactic.patrols): dues sentinelles verticals a x = 45 i x = 52 i dues
+# patrulles horitzontals al nord i al sud. Amb w = 0 l'exercit hi passa pel mig;
+# amb w gran les rodeja, i com que es mouen, cal replanificar.
+
+size 64 64
+
+# arbres escampats (lluny de les rutes de patrulla)
+tree 8 10
+tree 14 50
+tree 22 6
+tree 26 44
+tree 38 8
+tree 58 10
+tree 60 52
+tree 10 30
+tree 36 58
+
+# dos bosquets que fan d'obstacle als passos laterals
+tree 40 18
+tree 41 19
+tree 39 20
+tree 40 45
+tree 41 44
+tree 39 46
+
+# dues tanques curtes
+repeat 4 1 0 tile 5 56 22
+repeat 4 1 0 tile 5 56 42

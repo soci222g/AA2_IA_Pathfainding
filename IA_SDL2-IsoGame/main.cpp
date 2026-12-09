@@ -17,6 +17,8 @@
 #include "PathfindingBenchmark.h"
 #include "TspBenchmark.h"
 #include "UTrapDemo.h"
+#include "TacticalDemo.h"
+#include "RedTeam.h"
 #include "ArmyBehaviors.h"
 #include "AStar.h"
 #include <algorithm>
@@ -162,14 +164,19 @@ int main(int argc, char *argv[])
     if (hasFlag(argc, argv, "--utrap-demo")) {
         return runUTrapDemo("utrap_results.md", "utrap_results.csv") ? 0 : 1;
     }
+    // AA3 punto 4: `IsoGame.exe --tactic-demo` simula aa3_tactic.map con distintos w y con/sin
+    // replanificacion dinamica, y escribe tactic_results.md / tactic_results.csv.
+    if (hasFlag(argc, argv, "--tactic-demo")) {
+        return runTacticalDemo("tactic_results.md", "tactic_results.csv") ? 0 : 1;
+    }
 
     Logger::Instance()->setLoggerDirectory("logs");
     Logger::Instance()->deleteLog("runlog.txt");
 
     // Mapa que se carga. Por defecto el de abajo; para cambiarlo sin recompilar:
-    //   IsoGame.exe --map aa3_open | aa3_maze | aa3_utrap | aa3_flags (banderas, teclas T/Y)
+    //   IsoGame.exe --map aa3_open | aa3_maze | aa3_utrap | aa3_flags (banderas, teclas T/Y) | aa3_tactic (equipo rojo, punto 4)
     // (o cambia kDefaultMap).
-    const char* kDefaultMap = "data/maps/aa3_utrap.map";
+    const char* kDefaultMap = "data/maps/aa3_tactic.map";
     std::string mapPathStr = kDefaultMap;
     if (const char *mapName = argValue(argc, argv, "--map")) {
         mapPathStr = std::string("data/maps/") + mapName + ".map";
@@ -230,6 +237,16 @@ int main(int argc, char *argv[])
     }
     game.world().agents[0].isLeader = true;
     game.setArmyBehaviors(army);
+
+    // AA3 punto 4: equipo rojo. Si junto al mapa hay un archivo .patrols (p. ej.
+    // data/maps/aa3_tactic.patrols), se crea un soldado rojo por ruta, que patrulla con
+    // Obstacle + Separation + PatrolBehavior. Mapas sin .patrols: sin rojos (como antes).
+    std::vector<RedTeam::Route> redRoutes;
+    if (RedTeam::loadPatrols(RedTeam::patrolsPathFor(mapPathStr), redRoutes) && !redRoutes.empty()) {
+        RedTeam::spawn(game.world(), redRoutes, RedTeam::createRedBehavior());
+        Logger::Instance()->writeToLog("Equipo rojo: " + std::to_string(redRoutes.size()) + " soldados patrullando",
+                                       "runlog.txt");
+    }
     game.centerCameraOn(game.world().agents[0].position);
 
     // ... and run. Move the mouse; the agents seek the tile under it,
