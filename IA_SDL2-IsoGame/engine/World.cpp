@@ -60,8 +60,18 @@ void World::addObject(ObjectType type, int tileX, int tileY, int tileIndex)
     setBlocked(tileX, tileY, true);
 }
 
+void World::ensureAgentIds()
+{
+    for (Agent &agent : agents) {
+        if (agent.id < 0) {
+            agent.id = nextAgentId_++;
+        }
+    }
+}
+
 void World::update(float dt)
 {
+    ensureAgentIds();
     for (Agent &agent : agents) {
         agent.update(dt, *this);
     }

@@ -1,6 +1,7 @@
 #include "RedTeam.h"
 #include "ObstacleBehavior.h"
 #include "SeparationBehavior.h"
+#include "GuardFSM.h"
 #include "engine/World.hpp"
 #include "engine/Agent.hpp"
 #include <algorithm>
@@ -45,8 +46,9 @@ namespace RedTeam
 			if (hash != std::string::npos) line = line.substr(0, hash);
 			std::istringstream ss(line);
 			std::string word;
-			if (!(ss >> word) || word != "patrol") continue;
+			if (!(ss >> word) || (word != "patrol" && word != "guard")) continue;
 			Route r;
+			r.guard = (word == "guard");
 			// Opciones antes de las coordenadas: "radius R" y/o "speed S".
 			for (;;)
 			{
@@ -90,6 +92,13 @@ namespace RedTeam
 			}
 			a.position = a.patrolPoints.front();
 			a.pointIndex = a.patrolPoints.size() > 1 ? 1 : 0;
+			if (route.guard)
+			{
+				// AA4: guardia con FSM. Su base (donde se cura) es el primer punto de la ruta.
+				a.walkSpeed = a.maxSpeed;
+				a.basePosition = a.position;
+				GuardFSM::canviaEstat(a, GuardFSM::patrulla);
+			}
 			world.agents.push_back(a);
 		}
 	}

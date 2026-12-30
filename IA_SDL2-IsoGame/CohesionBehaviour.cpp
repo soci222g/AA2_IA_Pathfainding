@@ -11,6 +11,7 @@ Vector2 CohesionBehaviour::GetSteering(Agent* agent, const World& world)
 
 	for (const Agent& other : world.agents)
 	{
+		if (!other.isAlive()) continue; // AA4: los caidos no cuentan como vecinos
 		if (agent->team == other.team)
 		{
 			if ((&other != agent) &&

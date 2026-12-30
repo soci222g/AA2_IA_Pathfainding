@@ -1,0 +1,18 @@
+# Guardies i lladre per a aa4_thief.map (AA4, tasca 2). Coordenades en caselles.
+#   guard ...      vegeu aa4_guards.patrols
+#   thief x y      on surt un lladre amb Utility AI (ThiefAI); amb un lladre no hi ha exercit blau
+#   treasure x y   un tresor
+#   exit x y       la sortida, on deixa cada tresor
+#   heal x y       una font, on es cura
+
+guard 14 9 26 9
+guard 32 13 32 26
+guard 26 31 14 31
+guard 14 16 27 16 27 25 14 25
+
+thief    5 20
+exit     2 20
+treasure 20  9
+treasure 32 20
+treasure 20 31
+heal 21 20

@@ -18,6 +18,9 @@
 #include "TspBenchmark.h"
 #include "UTrapDemo.h"
 #include "TacticalDemo.h"
+#include "FsmDemo.h"
+#include "UtilityDemo.h"
+#include "ThiefAI.h"
 #include "RedTeam.h"
 #include "ArmyBehaviors.h"
 #include "AStar.h"
@@ -169,14 +172,25 @@ int main(int argc, char *argv[])
     if (hasFlag(argc, argv, "--tactic-demo")) {
         return runTacticalDemo("tactic_results.md", "tactic_results.csv") ? 0 : 1;
     }
+    // AA4 tarea 1: `IsoGame.exe --fsm-demo` comprueba sin ventana la maquina de estados de los
+    // guardias (todas las transiciones) y escribe fsm_results.md / fsm_results.csv.
+    if (hasFlag(argc, argv, "--fsm-demo")) {
+        return runFsmDemo("fsm_results.md", "fsm_results.csv") ? 0 : 1;
+    }
+    // AA4 tarea 2: `IsoGame.exe --utility-demo` comprueba sin ventana la Utility AI del ladron
+    // (curvas, inercia, decisiones y el mapa aa4_thief) y escribe utility_results.md / .csv.
+    if (hasFlag(argc, argv, "--utility-demo")) {
+        return runUtilityDemo("utility_results.md", "utility_results.csv") ? 0 : 1;
+    }
 
     Logger::Instance()->setLoggerDirectory("logs");
     Logger::Instance()->deleteLog("runlog.txt");
 
     // Mapa que se carga. Por defecto el de abajo; para cambiarlo sin recompilar:
     //   IsoGame.exe --map aa3_open | aa3_maze | aa3_utrap | aa3_flags (banderas, teclas T/Y) | aa3_tactic (equipo rojo, punto 4)
+    //                 | aa4_guards (guardias con maquina de estados, AA4 tarea 1) | aa4_thief (ladron con Utility AI, AA4 tarea 2)
     // (o cambia kDefaultMap).
-    const char* kDefaultMap = "data/maps/aa3_tactic.map";
+    const char* kDefaultMap = "data/maps/aa4_thief.map";
     std::string mapPathStr = kDefaultMap;
     if (const char *mapName = argValue(argc, argv, "--map")) {
         mapPathStr = std::string("data/maps/") + mapName + ".map";
@@ -219,7 +233,18 @@ int main(int argc, char *argv[])
         { -8, -4 },{ -4, -4 },{ 0, -4 },{ 4, -4 },{ 8, -4 },
         { -8,  0 },{ -4,  0 },{ 0,  0 },{ 4,  0 },{ 8,  0 },
         { -8,  4 },{ -4,  4 },{ 0,  4 },{ 4,  4 },{ 8,  4 } };
-    for (const auto &offset : spawnOffsets) {
+    // Rutas del equipo rojo (se crean mas abajo). Si hay guardias (AA4), el ejercito azul es
+    // una escuadra de 5 junta en el centro, para que se lea bien quien ve a quien. Si hay un
+    // ladron (AA4 tarea 2) no hay ejercito azul, y el ladron es el primer agente.
+    std::vector<RedTeam::Route> redRoutes;
+    RedTeam::loadPatrols(RedTeam::patrolsPathFor(mapPathStr), redRoutes);
+    const bool hasGuards = std::any_of(redRoutes.begin(), redRoutes.end(),
+                                       [](const RedTeam::Route &r) { return r.guard; });
+    const int squadOffsets[5][2] = { { 0, 0 }, { -1, -1 }, { 1, -1 }, { -1, 1 }, { 1, 1 } };
+    const ThiefAI::Escena scene = ThiefAI::llegeixEscena(RedTeam::patrolsPathFor(mapPathStr));
+    const int armySize = !scene.lladres.empty() ? 0 : hasGuards ? 5 : 20;
+    for (int i = 0; i < armySize; ++i) {
+        const int *offset = hasGuards ? squadOffsets[i] : spawnOffsets[i];
         int tileX = centerX + offset[0];
         int tileY = centerY + offset[1];
         nudgeOffBlockedTile(game.world(), tileX, tileY);
@@ -229,25 +254,29 @@ int main(int argc, char *argv[])
 		agent.behavior = flocking; // assign the composite behavior to the agent
         game.world().agents.push_back(agent);
     }
-    // Los 20 agentes forman el ejercito azul; el primero es el lider (calcula el camino).
+    // Los agentes creados forman el ejercito azul; el primero es el lider (calcula el camino).
     // (Antes el bucle escribia siempre en agents[0].team y el resto quedaba sin equipo.)
     // El equipo rojo, que patrulla, se anadira en el punto 4.
     for (Agent &a : game.world().agents) {
         a.team = Team::BLUE;
     }
-    game.world().agents[0].isLeader = true;
+    if (!game.world().agents.empty()) {
+        game.world().agents[0].isLeader = true;
+    }
     game.setArmyBehaviors(army);
+    ThiefAI::crea(game.world(), scene);
 
     // AA3 punto 4: equipo rojo. Si junto al mapa hay un archivo .patrols (p. ej.
     // data/maps/aa3_tactic.patrols), se crea un soldado rojo por ruta, que patrulla con
     // Obstacle + Separation + PatrolBehavior. Mapas sin .patrols: sin rojos (como antes).
-    std::vector<RedTeam::Route> redRoutes;
-    if (RedTeam::loadPatrols(RedTeam::patrolsPathFor(mapPathStr), redRoutes) && !redRoutes.empty()) {
+    if (!redRoutes.empty()) {
         RedTeam::spawn(game.world(), redRoutes, RedTeam::createRedBehavior());
         Logger::Instance()->writeToLog("Equipo rojo: " + std::to_string(redRoutes.size()) + " soldados patrullando",
                                        "runlog.txt");
     }
-    game.centerCameraOn(game.world().agents[0].position);
+    if (!game.world().agents.empty()) {
+        game.centerCameraOn(game.world().agents[0].position);
+    }
 
     // ... and run. Move the mouse; the agents seek the tile under it,
     // and the trees/blocks from the map file are placed as obstacles.

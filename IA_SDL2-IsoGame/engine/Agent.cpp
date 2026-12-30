@@ -5,6 +5,7 @@
 #include "Agent.hpp"
 #include "World.hpp"
 #include "CompositeBehavior.h"
+#include "UtilityAI.h"
 #include <algorithm>
 
 namespace {
@@ -62,6 +63,43 @@ void Agent::update(float dt, const World &world)
         velocity = Vector2(0.0f, 0.0f);
         return;
     }*/
+
+    // AA4 tasca 1. L'agent nomes s'escriu a si mateix: dels altres (world es const) llegeix.
+    // 1. El cop del frame anterior ja l'ha llegit la victima, vagi abans o despres al vector.
+    hitTargetId = -1;
+
+    // 2. Rebre cops: qui m'ha pegat ho te publicat, i la vida me la resto jo.
+    if (id >= 0) {
+        for (const Agent &other : world.agents) {
+            if (&other != this && other.hitTargetId == id) {
+                health = std::max(0.0f, health - other.attackDamage);
+            }
+        }
+    }
+
+    // 3. Cop demanat pel jugador, i temporitzadors propis.
+    if (pendingHitId >= 0 && isAlive()) {
+        hitTargetId = pendingHitId;
+    }
+    pendingHitId = -1;
+    attackCooldown = std::max(0.0f, attackCooldown - dt);
+    deafTimer = std::max(0.0f, deafTimer - dt);
+
+    // 4. Decisio: executar l'estat actual (pot canviar `state`, `behavior`, `path`...) o, si te
+    // Utility AI, l'accio que puntua mes alt.
+    if (state != nullptr) {
+        stateTime += dt;
+        state(*this, dt, world);
+    }
+    else if (brain != nullptr && isPresent()) {
+        Utility::think(*this, dt, world);
+    }
+
+    // Un agent mort, o que ha marxat, no es mou.
+    if (!isPresent()) {
+        velocity = Vector2(0.0f, 0.0f);
+        return;
+    }
 
     Vector2 steering(0.0f, 0.0f);
     if (behavior != nullptr) {

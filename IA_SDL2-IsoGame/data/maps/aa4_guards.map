@@ -1,0 +1,34 @@
+# AA4 - tasca 1: guardies amb maquina d'estats.
+# L'exercit blau (5 soldats) surt del centre (20,20). Quatre guardies vermells
+# (aa4_guards.patrols) volten pel perimetre; a les cantonades les rutes veines queden a
+# 8 caselles, prou a prop perque un avis (10 caselles) arribi al company.
+# Els murs i els arbres d'entremig tallen la linia de visio: s'hi pot arribar
+# d'amagat, o fer que un guardia et perdi de vista i hagi d'investigar.
+
+size 40 40
+
+# un mur entre el centre i cada ruta
+repeat 5 1 0 wall 13 12
+repeat 5 0 1 wall 28 13
+repeat 5 1 0 wall 23 28
+repeat 5 0 1 wall 12 23
+
+# bosquets a les diagonals
+tree 12 13
+tree 13 15
+tree 27 12
+tree 26 14
+tree 28 27
+tree 26 26
+tree 11 27
+tree 14 26
+
+# arbres fora de les rutes
+tree 4 4
+tree 20 4
+tree 35 5
+tree 36 20
+tree 35 35
+tree 20 36
+tree 4 35
+tree 4 20

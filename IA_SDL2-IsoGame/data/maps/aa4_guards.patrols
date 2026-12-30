@@ -1,0 +1,9 @@
+# Guardies de l'equip vermell per a aa4_guards.map (AA4, tasca 1).
+# Format: guard [radius R] [speed S] x1 y1 x2 y2 [x3 y3 ...]
+#   com `patrol` (vegeu aa3_tactic.patrols), pero el soldat te maquina d'estats (GuardFSM).
+#   El primer punt es la seva base: s'hi retira a curar-se.
+
+guard  8  8 24  8
+guard 32  8 32 24
+guard 32 32 16 32
+guard  8 32  8 16

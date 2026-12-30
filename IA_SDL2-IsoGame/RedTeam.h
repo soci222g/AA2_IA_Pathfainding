@@ -20,6 +20,7 @@ class Agent;
 // `radius R` (opcional): radio de influencia de ese soldado, en casillas.
 // `speed S` (opcional): velocidad de patrulla en unidades/s (los azules van a 400).
 // Sin ellos se usan los valores por defecto de spawn().
+//     guard [radius R] [speed S] x1 y1 x2 y2 ...            # AA4: igual, pero con maquina de estados (GuardFSM)
 // Lineas vacias y las que empiezan por '#' se ignoran. Un mapa sin .patrols no tiene rojos.
 class PatrolBehavior : public SteeringBehavior
 {
@@ -39,6 +40,7 @@ namespace RedTeam
 		std::vector<TilePoint> points;
 		float radiusTiles = 0.0f; // 0 = radio por defecto
 		float speed = 0.0f;       // 0 = velocidad por defecto
+		bool guard = false;       // AA4: linea `guard` (con FSM) en vez de `patrol`
 	};
 
 	// Lee las rutas del archivo .patrols. Devuelve false si no existe (mapa sin rojos).
