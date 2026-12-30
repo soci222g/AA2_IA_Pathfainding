@@ -49,9 +49,13 @@ public:
     void    worldToTile(const Vector2 &p, int &tileX, int &tileY) const;
 
     // --- Simulation -----------------------------------------------------
+    // AA4: dona un id unic als agents que encara no en tenen (en crear-los val -1).
+    // update() la crida sola, aixi que no cal fer-ho en afegir agents.
+    void ensureAgentIds();
     void update(float dt);   // advances every agent
 
 private:
+    int nextAgentId_ = 0;
     std::vector<uint8_t> blocked_;    // 1 = blocked, size widthTiles * heightTiles
     // WATCH OUT: no bounds check here - every caller must go through
     // inBounds()/isWalkable() first (see World.cpp), or this indexes outside

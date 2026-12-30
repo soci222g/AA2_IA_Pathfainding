@@ -81,6 +81,9 @@
     <ClCompile Include="RedTeam.cpp" />
     <ClCompile Include="ArmyController.cpp" />
     <ClCompile Include="TacticalDemo.cpp" />
+    <ClCompile Include="Perception.cpp" />
+    <ClCompile Include="GuardFSM.cpp" />
+    <ClCompile Include="FsmDemo.cpp" />
     <ClCompile Include="BFS.cpp" />
     <ClCompile Include="GreedyBest-FirstSearch.cpp" />
     <ClCompile Include="AStar.cpp" />
@@ -153,6 +156,9 @@
     <ClInclude Include="RedTeam.h" />
     <ClInclude Include="ArmyController.h" />
     <ClInclude Include="TacticalDemo.h" />
+    <ClInclude Include="Perception.h" />
+    <ClInclude Include="GuardFSM.h" />
+    <ClInclude Include="FsmDemo.h" />
     <ClInclude Include="BFS.h" />
     <ClInclude Include="Dijkstra.h" />
     <ClInclude Include="GreedyBest-FirstSearch.h" />

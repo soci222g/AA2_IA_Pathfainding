@@ -36,7 +36,7 @@ Agent* ArmyController::leader(World& world) const
 	Agent* first = nullptr;
 	for (Agent& a : world.agents)
 	{
-		if (a.team != team) continue;
+		if (a.team != team || !a.isAlive()) continue; // AA4: si el lider cae, manda el primero vivo
 		if (a.isLeader) return &a;
 		if (first == nullptr) first = &a;
 	}
@@ -50,7 +50,7 @@ int ArmyController::paintEnemyInfluence(World& world, Agent& target, Team enemyT
 	const float tile = (float)world.tileSize;
 	for (const Agent& e : world.agents)
 	{
-		if (e.team != enemyTeam) continue;
+		if (e.team != enemyTeam || !e.isAlive()) continue;
 		found++;
 		const float radius = (e.influenceRadius > 0.0f ? e.influenceRadius : defaultRadiusTiles * tile);
 		const int r = (int)std::ceil(radius / tile);
@@ -197,7 +197,7 @@ void ArmyController::update(World& world, float dt)
 	// 1. Mapa de influencia del equipo (en el mapa del lider), cada frame.
 	//    Sin enemigos no se toca: asi el mapa sigue mostrando lo que haya pintado otro codigo.
 	bool anyEnemy = false;
-	for (const Agent& a : world.agents) if (a.team == enemy) { anyEnemy = true; break; }
+	for (const Agent& a : world.agents) if (a.team == enemy && a.isAlive()) { anyEnemy = true; break; }
 	enemies = anyEnemy ? paintEnemyInfluence(world, *lead, enemy, params.influenceRadiusTiles) : 0;
 
 	sinceReplan += dt;
@@ -236,7 +236,7 @@ void ArmyController::update(World& world, float dt)
 		if (plannedInfluence[i] >= 0.5f) continue;
 		for (const Agent& e : world.agents)
 		{
-			if (e.team == enemy && distance(e.position, plan[i]) < params.blockRadiusTiles * tile)
+			if (e.team == enemy && e.isAlive() && distance(e.position, plan[i]) < params.blockRadiusTiles * tile)
 			{
 				replan(world, Reason::Blocked);
 				return;

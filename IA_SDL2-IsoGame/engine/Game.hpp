@@ -2,6 +2,7 @@
 #define ENGINE_GAME_HPP
 #include <vector>
 #include <string>
+#include <map>
 #include <memory>
 #include "World.hpp"
 #include "../Pathfinding.h"
@@ -107,10 +108,26 @@ private:
     // Inputs: what - short label for the log; progress - 0..1.
     void     showLoadingScreen(const std::string &what, float progress);
 
+    // AA4 tasca 1: animacions que nomes cal carregar si passen (Run/Death/Hit). Carrega nomes el
+    // full de la direccio `dir` el primer cop que es demana (carregar els 3 jocs sencers en
+    // engegar ocuparia tant com tots els de l'arma) i l'afegeix a l'animator de l'agent.
+    // Torna false si el full no existeix: qui la crida ha de fer servir una altra animacio.
+    bool     ensureExtraAnimation(size_t index, const std::string &set, const std::string &name,
+                                  int dir, float frameSeconds, bool loop);
+
+    // --- Guardies amb maquina d'estats (AA4, tasca 1) -------------------------
+    // Sempre visible (no cal F1): rombe amb el color de l'estat sobre el cap de cada guardia i
+    // barres de vida. Cada canvi d'estat s'escriu al log i al titol; es detecta aqui comparant
+    // amb l'estat del frame anterior, perque la FSM no sap res de finestres ni de logs.
+    bool hasGuards() const;
+    void reportStateChanges();
+    void drawGuardOverlay();
+
     // TAB: cycle the selected agent's weapon (rebuilds its Animator against
     // the new weapon's sheets). SPACE: play a one-shot attack on the
     // selected agent (no-op while unarmed - there's no Attack_Unarmed
-    // sheet). Test-harness controls, standing in for what a student's
+    // sheet). AA4: with guards on the map, SPACE also makes the selected blue
+    // agent hit the nearest enemy in reach. Test-harness controls, standing in for what a student's
     // FSM/decision-maker will eventually trigger per-agent instead of a key.
     void cycleWeapon();
     void triggerAttack();
@@ -167,6 +184,10 @@ private:
     std::vector<int>      facing_;        // last facing per agent (0..15)
     std::vector<Weapon>   weapons_;       // current weapon per agent
     std::vector<bool>     attacking_;     // mid one-shot attack per agent
+    std::vector<bool>     hurting_;       // AA4: mid one-shot Hit animation per agent
+    std::vector<float>    lastHealth_;    // AA4: vida al frame anterior (per detectar els cops)
+    std::vector<StateFn>  lastState_;     // AA4: estat al frame anterior (per al log)
+    std::map<std::string, bool> extraSheets_; // AA4: fulls Run/Death/Hit ja demanats -> si existeixen
     std::vector<Weapon>   loadedWeapons_; // whose sheets ensureWeaponTextures has loaded
     Texture     *treeTex_    = nullptr;
     Texture     *tilesetTex_  = nullptr;   // isotiles.png, for tile-set object sprites

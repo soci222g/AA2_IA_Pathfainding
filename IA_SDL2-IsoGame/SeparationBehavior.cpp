@@ -11,6 +11,7 @@ Vector2 SeparationBehaviour::GetSteering(Agent* agent, const World& world)
 
 	for (const Agent& other : world.agents)
 	{
+		if (!other.isAlive()) continue; // AA4: els caiguts no compten com a veins
 		if (agent->team == other.team)
 		{
 			float dist = distance(agent->position, other.position);

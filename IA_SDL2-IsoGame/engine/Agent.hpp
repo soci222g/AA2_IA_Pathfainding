@@ -6,6 +6,10 @@
 class CompositeBehavior; // forward declaration (Agent.cpp includes CompositeBehavior.h)
 
 class World; // forward declaration (Agent.cpp includes World.hpp)
+class Agent;
+
+// AA4 tasca 1: un estat de la FSM es un punter a la funcio que l'executa cada frame.
+using StateFn = void (*)(Agent&, float, const World&);
 
 // FILE: a moving agent - the thing students' AI actually drives.
 // FITS IN: pure kinematics/AI, no SDL/rendering/isometric maths (Game draws it).
@@ -57,6 +61,36 @@ public:
     bool    hasTarget = false;
     
 	CompositeBehavior* behavior = nullptr; // pointer to the agent's steering behavior
+
+    // --- AA4 tasca 1: maquina d'estats, vida i cops ------------------------
+    // nullptr = agent sense FSM (blaus i patrulles de l'AA3): es comporta com sempre.
+    // Els estats i les transicions son a GuardFSM.
+    StateFn state = nullptr;
+    float   stateTime = 0.0f;         // segons que porta en l'estat actual
+
+    int     id = -1;                  // unic; l'assigna World::ensureAgentIds
+    float   maxHealth = 100.0f;
+    float   health    = 100.0f;       // 0 = mort: ja no es mou ni pega
+    bool    isAlive() const { return health > 0.0f; }
+
+    // Cop com a esdeveniment: l'atacant nomes escriu a hitTargetId (seu) i la victima,
+    // en el seu propi update, el llegeix i es resta la vida ella mateixa.
+    // Dura exactament un frame: es posa en un update i s'esborra al comencar el seguent.
+    int     hitTargetId = -1;         // a qui he pegat aquest frame (-1 = a ningu)
+    int     pendingHitId = -1;        // cop demanat pel jugador; update el passa a hitTargetId
+    float   attackDamage = 20.0f;     // vida que treu cada cop
+    float   attackCooldown = 0.0f;    // segons que falten per poder tornar a pegar
+
+    // Memoria dels guardies (nomes la fa servir GuardFSM).
+    int     targetId = -1;            // enemic que persegueix o ataca
+    Vector2 lastKnownPos;             // on ha vist (o li han dit que hi ha) un enemic
+    bool    alerting = false;         // "tinc un enemic a la vista": els companys ho llegeixen
+    float   lostTimer = 0.0f;         // segons sense veure l'objectiu
+    float   waitTimer = 0.0f;         // segons aturat al punt (vigilant o curant-se)
+    float   repathTimer = 0.0f;       // segons fins al proxim A*
+    float   deafTimer = 0.0f;         // segons que ignora avisos (si no podia arribar-hi)
+    float   walkSpeed = 200.0f;       // velocitat de patrulla (maxSpeed canvia amb l'estat)
+    Vector2 basePosition;             // on es retira a curar-se
 
     // Summary: advance the agent by dt seconds (the per-frame AI tick).
     // Inputs: dt = seconds since last call; world = read-only tile grid/obstacles.
