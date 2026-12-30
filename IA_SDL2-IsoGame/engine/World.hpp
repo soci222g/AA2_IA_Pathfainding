@@ -6,6 +6,15 @@
 #include "Agent.hpp"
 #include "WorldObject.hpp"
 
+// AA4 tasca 2: llocs on un agent hi pot anar a fer alguna cosa. No bloquegen la casella, i cap
+// agent els modifica (qui ha agafat un tresor ho diu ell: Agent::carriedPoi i deliveredPois).
+enum class PoiType { Treasure, Exit, Heal };
+struct PointOfInterest
+{
+    PoiType type;
+    Vector2 position;
+};
+
 // FILE: the AI-facing tile grid + agent list - what students' AI code reads.
 // FITS IN: pure data + queries, no SDL/rendering. Each agent keeps its own
 // steering target and influence map (see Agent); World only tracks the
@@ -26,6 +35,7 @@ public:
 
     std::vector<Agent>       agents;
     std::vector<WorldObject> objects;
+    std::vector<PointOfInterest> pois;
 
     // --- Tile queries ---------------------------------------------------
     bool inBounds(int tileX, int tileY) const;

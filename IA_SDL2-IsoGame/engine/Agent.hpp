@@ -11,6 +11,17 @@ class Agent;
 // AA4 tasca 1: un estat de la FSM es un punter a la funcio que l'executa cada frame.
 using StateFn = void (*)(Agent&, float, const World&);
 
+// AA4 tasca 2: les accions, les puntuacions i la inercia d'un agent amb Utility AI (UtilityAI.h).
+namespace Utility { struct Brain; }
+
+// AA4 tasca 2: un enemic que l'agent ha vist, i fa quants segons.
+struct SeenEnemy
+{
+	int id;
+	Vector2 position;
+	float age;
+};
+
 // FILE: a moving agent - the thing students' AI actually drives.
 // FITS IN: pure kinematics/AI, no SDL/rendering/isometric maths (Game draws it).
 // EXTEND: Agent::update below is where steering happens - for now it always
@@ -21,7 +32,8 @@ enum class Team
 {
 	NONE,
 	RED,
-	BLUE
+	BLUE,
+	THIEF // AA4 tasca 2: el lladre (enemic dels guardies)
 };
 
 class Agent
@@ -72,6 +84,7 @@ public:
     float   maxHealth = 100.0f;
     float   health    = 100.0f;       // 0 = mort: ja no es mou ni pega
     bool    isAlive() const { return health > 0.0f; }
+    bool    isPresent() const { return isAlive() && !escaped; }   // si no, no se'l pot veure ni atacar
 
     // Cop com a esdeveniment: l'atacant nomes escriu a hitTargetId (seu) i la victima,
     // en el seu propi update, el llegeix i es resta la vida ella mateixa.
@@ -91,6 +104,26 @@ public:
     float   deafTimer = 0.0f;         // segons que ignora avisos (si no podia arribar-hi)
     float   walkSpeed = 200.0f;       // velocitat de patrulla (maxSpeed canvia amb l'estat)
     Vector2 basePosition;             // on es retira a curar-se
+
+    // --- AA4 tasca 2: Utility AI --------------------------------------------
+    // nullptr = agent sense Utility AI: es comporta com sempre. El Brain es de nomes lectura i
+    // el poden compartir uns quants agents; tot el que canvia es aqui, i nomes ho escriu l'agent.
+    const Utility::Brain* brain = nullptr;
+    int     action = -1;              // accio actual (index a Brain::actions)
+    bool    committed = false;        // false = l'accio s'ha acabat: es pot triar sense inercia
+    float   actionTime = 0.0f;        // segons que porta en l'accio actual
+    float   decideTimer = 0.0f;       // segons fins a la proxima decisio
+    int     discardedAction = -1;     // accio que ha fallat: puntua 0 fins que passa discardTimer
+    float   discardTimer = 0.0f;
+    std::vector<float> scores;        // ultima puntuacio de cada accio, sense la inercia
+
+    // Memoria del lladre (nomes la fa servir ThiefAI).
+    float   danger = 0.0f;            // perill de 0 a 1; baixa a poc a poc quan no veu ningu
+    std::vector<SeenEnemy> seenEnemies;
+    int     goalPoi = -1;             // punt d'interes on va (index a World::pois)
+    int     carriedPoi = -1;          // tresor que porta (-1 = cap)
+    std::vector<int> deliveredPois;   // tresors que ja ha tret per la sortida
+    bool    escaped = false;          // ha marxat del mapa amb la feina feta
 
     // Summary: advance the agent by dt seconds (the per-frame AI tick).
     // Inputs: dt = seconds since last call; world = read-only tile grid/obstacles.

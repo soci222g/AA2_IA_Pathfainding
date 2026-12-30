@@ -10,7 +10,7 @@ class Agent;
 // per recordar un agent d'un frame a l'altre es guarda el seu id.
 namespace Perception
 {
-	// `jo` veu `altre`: es a menys d'`abast` i no hi ha cap obstacle entremig.
+	// `jo` veu `altre`: es viu, es a menys d'`abast` i no hi ha cap obstacle entremig.
 	bool veu(const Agent& jo, const Agent& altre, const World& world, float abast);
 
 	// L'enemic viu mes proper que `jo` veu, o nullptr. Enemic = d'un altre equip.

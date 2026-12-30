@@ -5,6 +5,7 @@
 #include "Agent.hpp"
 #include "World.hpp"
 #include "CompositeBehavior.h"
+#include "UtilityAI.h"
 #include <algorithm>
 
 namespace {
@@ -84,14 +85,18 @@ void Agent::update(float dt, const World &world)
     attackCooldown = std::max(0.0f, attackCooldown - dt);
     deafTimer = std::max(0.0f, deafTimer - dt);
 
-    // 4. Decisio: executar l'estat actual (pot canviar `state`, `behavior`, `path`...).
+    // 4. Decisio: executar l'estat actual (pot canviar `state`, `behavior`, `path`...) o, si te
+    // Utility AI, l'accio que puntua mes alt.
     if (state != nullptr) {
         stateTime += dt;
         state(*this, dt, world);
     }
+    else if (brain != nullptr && isPresent()) {
+        Utility::think(*this, dt, world);
+    }
 
-    // Un agent mort no es mou.
-    if (!isAlive()) {
+    // Un agent mort, o que ha marxat, no es mou.
+    if (!isPresent()) {
         velocity = Vector2(0.0f, 0.0f);
         return;
     }

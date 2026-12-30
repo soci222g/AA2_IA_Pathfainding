@@ -9,7 +9,7 @@ static const float kRadiVisio = 4.0f;
 
 bool Perception::veu(const Agent& jo, const Agent& altre, const World& world, float abast)
 {
-	return distance(jo.position, altre.position) < abast &&
+	return altre.isPresent() && distance(jo.position, altre.position) < abast &&
 	       PathFollowingBehavior::clearPath(world, jo.position, altre.position, kRadiVisio);
 }
 
@@ -19,7 +19,7 @@ const Agent* Perception::veuEnemic(const Agent& jo, const World& world, float ab
 	float dMillor = abast;
 	for (const Agent& altre : world.agents)
 	{
-		if (altre.team == jo.team || altre.team == Team::NONE || !altre.isAlive()) continue;
+		if (altre.team == jo.team || altre.team == Team::NONE) continue;
 		// Buscant nomes dins de dMillor, la linia de visio (cara) es mira pocs cops.
 		if (!veu(jo, altre, world, dMillor)) continue;
 		millor = &altre;

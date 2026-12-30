@@ -123,6 +123,14 @@ private:
     void reportStateChanges();
     void drawGuardOverlay();
 
+    // --- Lladre amb Utility AI (AA4, tasca 2) ---------------------------------
+    // Tambe sempre visible: els punts d'interes a terra i, sobre el lladre, el rombe amb el color
+    // de l'accio, una barra per cada puntuacio (marcada la de l'accio actual) i el boti que porta.
+    // La camera el segueix fins que es mou a ma; C hi torna.
+    void reportActionChanges();
+    void drawPointsOfInterest();
+    void drawThiefScores(const Agent &thief, int sx, int bottomY);
+
     // TAB: cycle the selected agent's weapon (rebuilds its Animator against
     // the new weapon's sheets). SPACE: play a one-shot attack on the
     // selected agent (no-op while unarmed - there's no Attack_Unarmed
@@ -187,6 +195,7 @@ private:
     std::vector<bool>     hurting_;       // AA4: mid one-shot Hit animation per agent
     std::vector<float>    lastHealth_;    // AA4: vida al frame anterior (per detectar els cops)
     std::vector<StateFn>  lastState_;     // AA4: estat al frame anterior (per al log)
+    std::vector<int>      lastAction_;    // AA4: accio al frame anterior (per al log)
     std::map<std::string, bool> extraSheets_; // AA4: fulls Run/Death/Hit ja demanats -> si existeixen
     std::vector<Weapon>   loadedWeapons_; // whose sheets ensureWeaponTextures has loaded
     Texture     *treeTex_    = nullptr;
@@ -194,6 +203,7 @@ private:
     bool         running_ = true;
     bool         debugMode_ = false;   // F1: steering target/line + object tile markers
     bool         showGrid_  = false;   // G: code-drawn corner-dot tile grid
+    bool         followThief_ = true;  // AA4: la camera segueix el lladre (C: hi torna)
     size_t       selectedAgentIndex_ = 0;   // Left/Right: which agent Click targets / F1 inspects
 
     std::vector<std::unique_ptr<Pathfinding>> algorithms_;   // BFS, Dijkstra, Greedy, A*

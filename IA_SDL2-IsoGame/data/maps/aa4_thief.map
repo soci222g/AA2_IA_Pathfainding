@@ -1,0 +1,44 @@
+# AA4 - tasca 2: un lladre amb Utility AI contra els guardies de la tasca 1.
+# El lladre surt de l'esquerra, on tambe hi ha la sortida, i vol treure els tres tresors. Els
+# guardies, els tresors, la sortida i la font son a aa4_thief.patrols.
+# Els murs i els arbres tallen la linia de visio: s'hi amaga el lladre.
+
+size 40 40
+
+# murs al voltant de cada tresor, amb passos als costats
+repeat 5 1 0 wall 18 12
+repeat 3 0 1 wall 15 7
+repeat 5 0 1 wall 29 18
+repeat 3 1 0 wall 32 15
+repeat 5 1 0 wall 18 28
+repeat 3 0 1 wall 15 31
+
+# la sala de la font, al centre
+repeat 4 1 0 wall 17 17
+repeat 4 0 1 wall 24 18
+repeat 4 1 0 wall 19 23
+
+# murs curts entre la sortida i el centre
+repeat 4 0 1 wall 9 12
+repeat 4 0 1 wall 9 25
+repeat 3 1 0 wall 11 19
+
+# bosquets
+tree 13 14
+tree 12 25
+tree 26 13
+tree 27 14
+tree 26 27
+tree 27 26
+tree 6 8
+tree 7 9
+tree 6 31
+tree 7 30
+tree 25 5
+tree 34 10
+tree 34 30
+tree 24 35
+tree 4 4
+tree 35 5
+tree 35 35
+tree 4 35

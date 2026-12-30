@@ -124,7 +124,12 @@
     <ClCompile Include="TacticalDemo.cpp" />
     <ClCompile Include="Perception.cpp" />
     <ClCompile Include="GuardFSM.cpp" />
+    <ClCompile Include="DemoCheck.cpp" />
     <ClCompile Include="FsmDemo.cpp" />
+    <ClCompile Include="AgentMoves.cpp" />
+    <ClCompile Include="UtilityAI.cpp" />
+    <ClCompile Include="ThiefAI.cpp" />
+    <ClCompile Include="UtilityDemo.cpp" />
     <ClCompile Include="SeparationBehavior.cpp" />
     <ClCompile Include="SteeringBehavior.cpp" />
   </ItemGroup>
@@ -167,7 +172,12 @@
     <ClInclude Include="TacticalDemo.h" />
     <ClInclude Include="Perception.h" />
     <ClInclude Include="GuardFSM.h" />
+    <ClInclude Include="DemoCheck.h" />
     <ClInclude Include="FsmDemo.h" />
+    <ClInclude Include="AgentMoves.h" />
+    <ClInclude Include="UtilityAI.h" />
+    <ClInclude Include="ThiefAI.h" />
+    <ClInclude Include="UtilityDemo.h" />
     <ClInclude Include="SeparationBehavior.h" />
     <ClInclude Include="SteeringBehavior.h" />
   </ItemGroup>

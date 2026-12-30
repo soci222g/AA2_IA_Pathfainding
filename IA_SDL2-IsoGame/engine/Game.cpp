@@ -17,6 +17,7 @@
 #include "../PathFollowingBehavior.h"
 #include "../GuardFSM.h"
 #include "../Perception.h"
+#include "../ThiefAI.h"
 #include <SDL2/SDL.h>
 #include <string>
 #include <cmath>
@@ -235,6 +236,25 @@ SDL_Color stateColor(StateFn state)
     if (state == GuardFSM::tornaALaRuta) return SDL_Color{ 0xf0, 0xf0, 0xf0, 0xff };   // blanc
     return SDL_Color{ 0x50, 0x50, 0x50, 0xff };                                        // Abatut: gris
 }
+
+// AA4: color de cada accio del lladre (el rombe i la seva barra).
+SDL_Color actionColor(int action)
+{
+    switch (action) {
+        case ThiefAI::Roba:   return SDL_Color{ 0xff, 0xc8, 0x20, 0xff };   // or
+        case ThiefAI::Escapa: return SDL_Color{ 0x3c, 0xd0, 0x50, 0xff };   // verd
+        case ThiefAI::Fuig:   return SDL_Color{ 0xf0, 0x30, 0x30, 0xff };   // vermell
+        case ThiefAI::Amagat: return SDL_Color{ 0xb0, 0x60, 0xff, 0xff };   // lila
+        case ThiefAI::Curat:  return SDL_Color{ 0x30, 0xb0, 0xff, 0xff };   // blau
+        default:              return SDL_Color{ 0x50, 0x50, 0x50, 0xff };
+    }
+}
+
+const SDL_Color kBlack = { 0x00, 0x00, 0x00, 0xff };
+const SDL_Color kGold  = { 0xff, 0xd0, 0x30, 0xff };
+
+// AA4: a partir d'aquesta velocitat (unitats/s) el lladre corre en lloc de caminar.
+const float kThiefRunSpeed = 250.0f;
 
 } // namespace
 
@@ -464,6 +484,7 @@ void Game::ensureAgentVisuals()
         const Agent &a = world_.agents[animators_.size()];
         lastHealth_.push_back(a.health);
         lastState_.push_back(a.state);
+        lastAction_.push_back(a.action);
         hurting_.push_back(false);
         animators_.push_back(makeCharacterAnimator(startWeapon));
         facing_.push_back(8);   // default facing = Down/south (180 degrees)
@@ -565,8 +586,9 @@ void Game::updateAnimations(float dt)
             if (a.state != GuardFSM::ataca) {   // AA4: atacant mira l'enemic encara que llisqui
                 facing_[i] = dirFromWorldVec(a.velocity);
             }
-            // AA4: els guardies corren quan persegueixen o fugen (si hi ha el full).
-            if ((a.state == GuardFSM::persegueix || a.state == GuardFSM::retirada) &&
+            // AA4: els guardies corren quan persegueixen o fugen, i el lladre quan va rapid (si hi ha el full).
+            if ((a.state == GuardFSM::persegueix || a.state == GuardFSM::retirada ||
+                 (a.brain != nullptr && speed > kThiefRunSpeed)) &&
                 ensureExtraAnimation(i, "Run", "run", facing_[i], 0.03f, true)) {
                 motion = "run";
             }
@@ -605,8 +627,8 @@ void Game::triggerAttack()
     }
     size_t i = selectedAgentIndex_;
 
-    if (!world_.agents[i].isAlive()) {
-        return;
+    if (!world_.agents[i].isAlive() || world_.agents[i].brain != nullptr) {
+        return;   // AA4: el lladre decideix ell
     }
     if (!weaponHasAttack(weapons_[i]) || attacking_[i]) {
         return;   // unarmed has no attack sheet; don't restart mid-swing
@@ -643,9 +665,9 @@ void Game::cycleSelectedAgent(int direction)
     }
     int n = (int)world_.agents.size();
     int idx = (int)selectedAgentIndex_;
-    for (int tries = 0; tries < n; ++tries) {   // AA4: se salta els caiguts (si tots ho son, no es mou)
+    for (int tries = 0; tries < n; ++tries) {   // AA4: se salta els caiguts i els que han marxat (si tots ho son, no es mou)
         idx = (idx + direction + n) % n;
-        if (world_.agents[idx].isAlive()) {
+        if (world_.agents[idx].isPresent()) {
             selectedAgentIndex_ = (size_t)idx;
             return;
         }
@@ -761,7 +783,8 @@ void Game::updateMouseTarget()
 {
     // Uses the same screenToWorld() transform the ground/grid/agents/objects
     // are drawn with, so the picked tile always matches what's on screen.
-    if (world_.agents.empty() || selectedAgentIndex_ >= world_.agents.size()) {
+    // AA4: sense exercit blau (mapa del lladre) el clic no ha de tocar ningu.
+    if (selectedAgentIndex_ >= world_.agents.size() || armyLeader() == nullptr) {
         return;
     }
 
@@ -773,7 +796,7 @@ void Game::updateMouseTarget()
     world_.worldToTile(worldPos, tileX, tileY);
     if (world_.inBounds(tileX, tileY)) {
         for (Agent &agent : world_.agents) {
-            if (agent.team == Team::RED) {
+            if (agent.team != Team::BLUE) {
                 continue;   // punto 4: los rojos siguen su patrulla, el clic es para el ejercito azul
             }
             agent.target = world_.tileCenter(tileX, tileY);
@@ -1133,6 +1156,9 @@ void Game::processInput()
         else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_E) {
             toggleReplanning();       // E: replanificacion dinamica ON/OFF
         }
+        else if (event.type == SDL_KEYUP && event.key.keysym.scancode == SDL_SCANCODE_C) {
+            followThief_ = true;      // C: la camera torna a seguir el lladre (AA4)
+        }
         else if (event.type == SDL_MOUSEWHEEL) {
             // Zoom around the screen centre, not whatever tile the mouse
             // happens to be over (that could be anywhere, including past the
@@ -1160,6 +1186,7 @@ void Game::processInput()
 void Game::update(float dt)
 {
     float step = iso_->mapScrollSpeed * dt;
+    const point2DT scrollBefore = iso_->mapScroll2Dpos;
 
     // Camera scrolling: WASD. (Arrow keys are Left/Right = cycle selected
     // agent, see processInput - Up/Down are free but left unbound rather
@@ -1182,6 +1209,9 @@ void Game::update(float dt)
     if (iso_->gameMode == GAME_MODE_OVERVIEW) {
         isoEngineScrollMapWithMouse(iso_);
     }
+    if (iso_->mapScroll2Dpos.x != scrollBefore.x || iso_->mapScroll2Dpos.y != scrollBefore.y) {
+        followThief_ = false;   // AA4: la camera s'ha mogut a ma
+    }
 
     // Keep the camera from panning far enough that the map scrolls off-screen.
     clampCameraToMap();
@@ -1195,7 +1225,15 @@ void Game::update(float dt)
     }
     ensureAgentVisuals();
     reportStateChanges();
+    reportActionChanges();
     updateAnimations(dt);
+
+    for (const Agent &a : world_.agents) {
+        if (followThief_ && a.brain != nullptr && a.isPresent()) {
+            centerCameraOn(a.position);
+            break;
+        }
+    }
 }
 
 void Game::render()
@@ -1236,6 +1274,8 @@ void Game::render()
         }
     }
 
+    drawPointsOfInterest();   // AA4: a terra, sota els objectes i els agents
+
     ensureAgentVisuals();
 
     // Then objects + agents, back-to-front by isometric depth (world x + y).
@@ -1265,7 +1305,7 @@ void Game::render()
             drawObject(d.idx);
         }
     }
-    drawGuardOverlay();   // AA4: estat i vida dels guardies, sempre visible
+    drawGuardOverlay();   // AA4: estat i vida dels guardies i del lladre, sempre visible
 
     // Debug overlay (F1 to toggle): each agent's own steering target + a
     // line to it, and a marker on every object's logical (collision) tile
@@ -1275,7 +1315,7 @@ void Game::render()
         const SDL_Color targetColor = { 0xff, 0xd2, 0x00, 0xff };
         const SDL_Color lineColor   = { 0x30, 0xd0, 0x30, 0xff };
         for (const Agent &agent : world_.agents) {
-            if (!agent.hasTarget) {
+            if (!agent.hasTarget || !agent.isPresent()) {
                 continue;
             }
             int sx, sy, tx, ty;
@@ -1417,16 +1457,94 @@ void Game::reportStateChanges()
     }
 }
 
+void Game::reportActionChanges()
+{
+    const int kFallen = -2, kGone = -3;   // tambe s'avisa quan el lladre cau o marxa
+    for (size_t i = 0; i < world_.agents.size(); ++i) {
+        const Agent &a = world_.agents[i];
+        const int now = !a.isAlive() ? kFallen : a.escaped ? kGone : a.action;
+        if (a.brain == nullptr || now == lastAction_[i]) {
+            continue;
+        }
+        const char *name = now == kFallen ? "Abatut" : now == kGone ? "Ha marxat" : ThiefAI::nomAccio(now);
+        char msg[256];
+        std::snprintf(msg, sizeof(msg), "IsoEngine - UTILITY | lladre | %s -> %s | vida %.0f | perill %.2f | tresors %d%s",
+                      ThiefAI::nomAccio(lastAction_[i]), name, a.health, a.danger, (int)a.deliveredPois.size(),
+                      a.isAlive() && a.carriedPoi >= 0 ? " | porta boti" : "");
+        SDL_SetWindowTitle(Renderer::Instance()->getWindow(), msg);
+        Logger::Instance()->writeToLog(msg, "runlog.txt");
+        lastAction_[i] = now;
+    }
+}
+
+void Game::drawPointsOfInterest()
+{
+    const float halfW = world_.tileSize * iso_->zoomLevel, halfH = halfW * 0.5f;
+    for (size_t i = 0; i < world_.pois.size(); ++i) {
+        const PointOfInterest &poi = world_.pois[i];
+        int sx, sy;
+        worldToScreen(poi.position, sx, sy);
+        if (poi.type == PoiType::Treasure) {
+            // El pedestal hi es sempre; el tresor, nomes si ningu se l'ha endut.
+            DebugDraw::filledDiamond(sx, sy, (int)(halfW * 0.6f), (int)(halfH * 0.6f), SDL_Color{ 0x70, 0x58, 0x20, 0xff });
+            if (ThiefAI::esAlSeuLloc(world_, (int)i)) {
+                const int lift = (int)(halfH * 0.7f);
+                DebugDraw::filledDiamond(sx, sy - lift, (int)(halfW * 0.3f) + 2, (int)(halfH * 0.9f) + 2, kBlack);
+                DebugDraw::filledDiamond(sx, sy - lift, (int)(halfW * 0.3f), (int)(halfH * 0.9f), kGold);
+            }
+            continue;
+        }
+        // Sortida verda i font blava: la casella sencera, amb el centre mes clar.
+        const bool exit = (poi.type == PoiType::Exit);
+        DebugDraw::filledDiamond(sx, sy, (int)halfW, (int)halfH,
+                                 exit ? SDL_Color{ 0x20, 0x90, 0x38, 0xff } : SDL_Color{ 0x20, 0x68, 0xb0, 0xff });
+        DebugDraw::filledDiamond(sx, sy, (int)(halfW * 0.5f), (int)(halfH * 0.5f),
+                                 exit ? SDL_Color{ 0x80, 0xf0, 0x90, 0xff } : SDL_Color{ 0x80, 0xd0, 0xff, 0xff });
+    }
+}
+
+// Cinc barres verticals sobre un fons negre, en l'ordre de les accions (d'esquerra a dreta).
+void Game::drawThiefScores(const Agent &thief, int sx, int bottomY)
+{
+    SDL_Renderer *r = Renderer::Instance()->getRenderer();
+    const float zoom = iso_->zoomLevel;
+    const int n = (int)thief.scores.size();
+    const int barW = std::max(4, (int)(12 * zoom)), step = barW + 3, full = std::max(18, (int)(54 * zoom));
+    const int left = sx - n * step / 2, top = bottomY - full;
+
+    SDL_Rect back = { left - 3, top - 3, n * step + 3, full + 6 };
+    SDL_SetRenderDrawColor(r, kBlack.r, kBlack.g, kBlack.b, 0xff);
+    SDL_RenderFillRect(r, &back);
+    for (int i = 0; i < n; ++i) {
+        const int h = std::max(1, (int)(full * std::min(1.0f, thief.scores[i])));
+        const SDL_Color c = actionColor(i);
+        SDL_Rect bar = { left + i * step, bottomY - h, barW, h };
+        SDL_SetRenderDrawColor(r, c.r, c.g, c.b, 0xff);
+        SDL_RenderFillRect(r, &bar);
+        if (i == thief.action) {   // l'accio actual, emmarcada en blanc
+            SDL_Rect frame = { left + i * step - 2, top - 2, barW + 4, full + 4 };
+            SDL_SetRenderDrawColor(r, 0xff, 0xff, 0xff, 0xff);
+            SDL_RenderDrawRect(r, &frame);
+        }
+    }
+}
+
 void Game::drawGuardOverlay()
 {
-    if (!hasGuards()) {
+    const bool anyBrain = std::any_of(world_.agents.begin(), world_.agents.end(),
+                                      [](const Agent &a) { return a.brain != nullptr; });
+    if (!hasGuards() && !anyBrain) {
         return;
     }
     SDL_Renderer *r = Renderer::Instance()->getRenderer();
     const float zoom = iso_->zoomLevel;
     for (size_t i = 0; i < world_.agents.size(); ++i) {
         const Agent &a = world_.agents[i];
+        if (a.escaped) {
+            continue;
+        }
         const bool guard = (a.state != nullptr);
+        const bool thief = (a.brain != nullptr);
         int sx, sy;
         worldToScreen(a.position, sx, sy);
 
@@ -1436,13 +1554,21 @@ void Game::drawGuardOverlay()
         }
 
         const int headY = sy - (int)(120 * zoom);
-        if (guard) {
+        if (guard || thief) {
             const int half = std::max(6, (int)(12 * zoom));
-            DebugDraw::filledDiamond(sx, headY - half, half + 2, half + 2, SDL_Color{ 0x00, 0x00, 0x00, 0xff });
-            DebugDraw::filledDiamond(sx, headY - half, half, half, stateColor(a.state));
+            DebugDraw::filledDiamond(sx, headY - half, half + 2, half + 2, kBlack);
+            DebugDraw::filledDiamond(sx, headY - half, half, half,
+                                     guard ? stateColor(a.state) : actionColor(a.isAlive() ? a.action : -1));
+            if (thief && a.isAlive()) {
+                drawThiefScores(a, sx, headY - 2 * half - 8);
+                if (a.carriedPoi >= 0) {   // el boti, al costat del rombe
+                    DebugDraw::filledDiamond(sx + 3 * half, headY - half, half + 1, half + 5, kBlack);
+                    DebugDraw::filledDiamond(sx + 3 * half, headY - half, half - 1, half + 3, kGold);
+                }
+            }
         }
-        // Barra de vida: els guardies sempre, els blaus nomes si estan ferits.
-        if (a.isAlive() && (guard || a.health < a.maxHealth)) {
+        // Barra de vida: els guardies i el lladre sempre, els blaus nomes si estan ferits.
+        if (a.isAlive() && (guard || thief || a.health < a.maxHealth)) {
             const int w = std::max(20, (int)(44 * zoom)), h = std::max(3, (int)(5 * zoom));
             const float left = std::max(0.0f, std::min(1.0f, a.health / a.maxHealth));
             SDL_Rect back = { sx - w / 2 - 1, headY + 5, w + 2, h + 2 };
@@ -1450,6 +1576,7 @@ void Game::drawGuardOverlay()
             SDL_SetRenderDrawColor(r, 0x00, 0x00, 0x00, 0xff);
             SDL_RenderFillRect(r, &back);
             if (guard) SDL_SetRenderDrawColor(r, 0xe0, 0x40, 0x40, 0xff);
+            else if (thief) SDL_SetRenderDrawColor(r, 0x50, 0xe0, 0x70, 0xff);
             else       SDL_SetRenderDrawColor(r, 0x50, 0xa0, 0xff, 0xff);
             SDL_RenderFillRect(r, &fill);
         }
@@ -1519,6 +1646,9 @@ void Game::drawGround()
 
 void Game::drawAgent(size_t index)
 {
+    if (world_.agents[index].escaped) {
+        return;   // AA4: el lladre ja ha sortit del mapa
+    }
     int sx, sy;
     worldToScreen(world_.agents[index].position, sx, sy);
 
@@ -1538,7 +1668,11 @@ void Game::drawAgent(size_t index)
     if (shadow != nullptr) {
         shadow->textureRenderXYClipScale(drawX, drawY, &c, iso_->zoomLevel);
     }
+    // AA4: el lladre, tenyit de lila per distingir-lo dels guardies. El full es compartit: es desfa.
+    const bool tint = (world_.agents[index].brain != nullptr);
+    if (tint) SDL_SetTextureColorMod(sheet->texture, 0xb0, 0x80, 0xff);
     sheet->textureRenderXYClipScale(drawX, drawY, &c, iso_->zoomLevel);
+    if (tint) SDL_SetTextureColorMod(sheet->texture, 0xff, 0xff, 0xff);
 }
 
 // EXTEND: this if/else if chain is the ObjectType switch (see WorldObject.hpp)
